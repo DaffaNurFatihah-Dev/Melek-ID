@@ -1,10 +1,13 @@
-"""Webcam -> Face Landmarker satu wajah -> episode -> snapshot dan SQLite."""
+"""Baca webcam, ukur rasio landmark, dan siapkan video serta status untuk Flask."""
+import logging
 import math
 import threading
 import time
-from dataclasses import dataclass
 
 from . import config
+from .tracking import Tracking
+
+logger = logging.getLogger(__name__)
 
 MATA_KANAN = (33, 160, 158, 133, 153, 144)
 MATA_KIRI = (362, 385, 387, 263, 373, 380)
@@ -12,96 +15,13 @@ MULUT = (78, 308, 13, 14)
 
 
 def ear(points):
+    """Rata-rata dua jarak vertikal kelopak dibagi lebar mata."""
     width = math.dist(points[0], points[3])
     if width <= 0:
         return None
-    return (math.dist(points[1], points[5]) + math.dist(points[2], points[4])) / (2 * width)
-
-
-@dataclass
-class Episode:
-    kind: str
-    minimum: float
-    note: str
-    start: float | None = None
-    duration: float = 0
-    extreme: float | None = None
-
-    @property
-    def confirmed(self):
-        return self.start is not None and self.duration >= self.minimum
-
-    def observe(self, now, value):
-        if self.start is None:
-            self.start = now
-            self.extreme = value
-        combine = min if self.kind == "NGANTUK" else max
-        self.extreme = combine(self.extreme, value)
-        self.duration = now - self.start
-
-    def reset(self):
-        self.start, self.duration, self.extreme = None, 0, None
-
-
-class Tracking:
-    """Menerima satu pengamatan per frame. Bisa diuji tanpa membuka webcam."""
-    def __init__(self, store):
-        self.store = store
-        self.eye = Episode("NGANTUK", config.EYE_SECONDS, f"EAR < {config.EAR_LIMIT:.2f}")
-        self.mouth = Episode("MENGUAP", config.MOUTH_SECONDS, f"MAR > {config.MAR_LIMIT:.2f}")
-        self.session = None
-        self.last = self.started = self.saved = 0
-
-    def observe(self, now, eye, mouth):
-        if self.session is not None and now - self.last > config.FRAME_TIMEOUT:
-            self.close()
-        if self.session is None:
-            self.session = self.store.start(now)
-            self.started = self.saved = now
-        self.last = now
-        face = all(x is not None and math.isfinite(x) for x in (eye, mouth))
-        conditions = ((self.eye, eye, face and eye < config.EAR_LIMIT),
-                      (self.mouth, mouth, face and mouth > config.MAR_LIMIT))
-        changed = False
-        for episode, value, matches in conditions:
-            if matches:
-                was = episode.confirmed
-                episode.observe(now, value)
-                changed |= was != episode.confirmed
-            elif episode.confirmed:
-                changed = True
-        if changed or now - self.saved >= 1:
-            self.flush()
-        for episode, _, matches in conditions:
-            if not matches:
-                episode.reset()
-        if not face:
-            status = "TIDAK_ADA_WAJAH"
-        elif self.eye.confirmed:
-            status = "NGANTUK"
-        elif self.mouth.confirmed:
-            status = "MENGUAP"
-        elif self.eye.start is not None:
-            status = "MENUTUP"
-        elif self.mouth.start is not None:
-            status = "MEMBUKA"
-        else:
-            status = "NORMAL"
-        return dict(status=status, ear=eye if face else None, mar=mouth if face else None,
-                    eye_seconds=self.eye.duration, mouth_seconds=self.mouth.duration,
-                    session=self.session, durasi=now-self.started)
-
-    def flush(self, finish=False):
-        events = [e for e in (self.eye, self.mouth) if e.confirmed]
-        self.store.checkpoint(self.session, self.last, events, finish=finish)
-        self.saved = self.last
-
-    def close(self):
-        if self.session is not None:
-            self.flush(finish=True)
-        self.session = None
-        self.eye.reset()
-        self.mouth.reset()
+    first_gap = math.dist(points[1], points[5])
+    second_gap = math.dist(points[2], points[4])
+    return (first_gap + second_gap) / (2 * width)
 
 
 def open_model():
@@ -117,18 +37,25 @@ def open_model():
 
 def measure(frame, landmarks, draw):
     import cv2
-    h, w = frame.shape[:2]
+    height, width = frame.shape[:2]
+
+    # Koordinat x dan y dari MediaPipe masing-masing dinormalisasi terhadap lebar dan tinggi.
     def points(indices):
-        return [(landmarks[i].x * w, landmarks[i].y * h) for i in indices]
-    right, left, mouth = (points(indices) for indices in (MATA_KANAN, MATA_KIRI, MULUT))
-    a, b = ear(right), ear(left)
-    width = math.dist(mouth[0], mouth[1])
-    if a is None or b is None or not width:
+        return [(landmarks[i].x * width, landmarks[i].y * height) for i in indices]
+
+    right_eye = points(MATA_KANAN)
+    left_eye = points(MATA_KIRI)
+    mouth = points(MULUT)
+    right_ear, left_ear = ear(right_eye), ear(left_eye)
+    mouth_width = math.dist(mouth[0], mouth[1])
+    if right_ear is None or left_ear is None or not mouth_width:
         return None, None
     if draw:
-        for x, y in right + left + mouth:
+        for x, y in right_eye + left_eye + mouth:
             cv2.circle(frame, (int(x), int(y)), 2, (6, 248, 198), -1)
-    return (a+b)/2, math.dist(mouth[2], mouth[3])/width
+    mean_ear = (right_ear + left_ear) / 2
+    mar = math.dist(mouth[2], mouth[3]) / mouth_width
+    return mean_ear, mar
 
 
 def idle(status="NONAKTIF", error=""):
@@ -222,6 +149,7 @@ class Detector:
         except (FileNotFoundError, RuntimeError) as exc:
             error = str(exc)
         except Exception:
+            logger.exception("Gagal memproses frame webcam")
             error = "Pemantauan terhenti. Periksa kamera, model wajah, dan akses ke folder data."
         finally:
             if cap is not None:

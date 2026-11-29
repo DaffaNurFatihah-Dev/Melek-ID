@@ -1,4 +1,4 @@
-"""Melek id. Jalankan satu proses lokal dengan python app.py."""
+"""Jalur HTTP dan perakitan layanan Melek id. Jalankan dengan python app.py."""
 import atexit
 import os
 from datetime import datetime
@@ -14,6 +14,7 @@ from core.store import Store, WIB
 
 
 def create_app(data_dir=None, upload_dir=None):
+    """Gunakan folder data lokal, atau folder terpisah untuk tes dan demo."""
     load_dotenv(config.ROOT / ".env")
     app = Flask(__name__)
     data = Path(data_dir or config.DATA)
@@ -28,12 +29,13 @@ def create_app(data_dir=None, upload_dir=None):
                                  sections=reports.SECTIONS, columns=reports.COLUMNS, sizes=reports.SIZES,
                                  duration=reports.duration, cell=reports.cell)
 
-    def filters(default="today"):
+    def report_filters(default="today"):
         return {k: request.args.get(k, v) for k, v in
                 dict(period=default, interval="auto", tipe="", start="", end="").items()}
 
-    def read(f, *, include_rows=False, **kwargs):
-        return reports.report(store, f, detector.snapshot()["session"], include_rows=include_rows, **kwargs)
+    def build_report(filters, *, include_rows=False, **kwargs):
+        active_session = detector.snapshot()["session"]
+        return reports.report(store, filters, active_session, include_rows=include_rows, **kwargs)
 
     def int_arg(key, default):
         try:
@@ -42,11 +44,11 @@ def create_app(data_dir=None, upload_dir=None):
             raise reports.FilterError("Nomor halaman atau jumlah baris tidak valid.") from None
 
     def monitoring_page(view):
-        f = filters("7d" if view == "riwayat" else "today")
+        f = report_filters("7d" if view == "riwayat" else "today")
         size = 10
         try:
             size = int_arg("size", 10)
-            result = read(f, include_rows=True, page=int_arg("page", 1), size=size)
+            result = build_report(f, include_rows=True, page=int_arg("page", 1), size=size)
             error = ""
         except reports.FilterError as exc:
             result, error = None, str(exc)
@@ -55,15 +57,16 @@ def create_app(data_dir=None, upload_dir=None):
         return render_template(f"{view}.html", view=view, nama=cfg["nama_pekerja"],
                                f=f, r=result, size=size, error=error)
 
+    # Halaman utama
     @app.get("/")
     def dashboard():
         return monitoring_page("dashboard")
 
     @app.get("/analisis")
     def analisis():
-        f = filters()
+        f = report_filters()
         try:
-            result, error = read(f), ""
+            result, error = build_report(f), ""
         except reports.FilterError as exc:
             result, error = None, str(exc)
         return render_template("analisis.html", f=f, r=result, error=error)
@@ -76,6 +79,7 @@ def create_app(data_dir=None, upload_dir=None):
     def pengaturan():
         return render_template("pengaturan.html", cfg=cfg)
 
+    # Kendali webcam dan status alarm
     @app.get("/video_feed")
     def video_feed():
         return Response(detector.frames(), mimetype="multipart/x-mixed-replace; boundary=frame",
@@ -96,16 +100,17 @@ def create_app(data_dir=None, upload_dir=None):
         detector.stop()
         return jsonify(ok=True)
 
+    # Tren, riwayat, dan ekspor
     @app.get("/api/stats")
     def stats():
         view = request.args.get("view", "dashboard")
         if view not in ("dashboard", "riwayat"):
             raise reports.FilterError("Halaman tidak dikenal.")
-        f = filters("7d" if view == "riwayat" else "today")
+        f = report_filters("7d" if view == "riwayat" else "today")
         table = request.args.get("table") == "1"
         try:
-            r = read(f, include_rows=table, page=int_arg("page", 1) if table else 1,
-                     size=int_arg("size", 10) if table else 10)
+            r = build_report(f, include_rows=table, page=int_arg("page", 1) if table else 1,
+                             size=int_arg("size", 10) if table else 10)
             error = ""
         except reports.FilterError as exc:
             if table:
@@ -117,8 +122,8 @@ def create_app(data_dir=None, upload_dir=None):
             payload.update(table=render_template("_event_table.html", r=r, f=f, view=view, size=r["size"]),
                            page=r["page"])
         if view == "dashboard":
-            payload["cards"] = render_template("_counts.html", today=read({"period": "today"}),
-                                               active=read({"period": "active"}))
+            payload["cards"] = render_template("_counts.html", today=build_report({"period": "today"}),
+                                               active=build_report({"period": "active"}))
         return jsonify(payload)
 
     @app.route("/api/events", methods=["GET", "DELETE"])
@@ -129,7 +134,8 @@ def create_app(data_dir=None, upload_dir=None):
                     return jsonify(error="Hentikan sesi sebelum menghapus riwayat kejadian."), 409
                 store.clear_events()
             return jsonify(ok=True)
-        return jsonify(read(filters("7d"), page=int_arg("page", 1), size=int_arg("size", 10), include_rows=True))
+        return jsonify(build_report(report_filters("7d"), page=int_arg("page", 1),
+                                    size=int_arg("size", 10), include_rows=True))
 
     @app.errorhandler(reports.FilterError)
     def bad_filter(error):
@@ -138,18 +144,19 @@ def create_app(data_dir=None, upload_dir=None):
     @app.get("/api/report-preview")
     def preview():
         selected, _ = reports.selection(request.args)
-        r = read(filters("7d"))
+        r = build_report(report_filters("7d"))
         return jsonify(label=r["label"], kind=reports.KINDS.get(r["tipe"], "Semua"), total=r["total"],
                        sections=[reports.SECTIONS[s] for s in selected], interval=reports.INTERVALS[r["interval"]])
 
     @app.get("/laporan.pdf")
     def download():
         selected, columns = reports.selection(request.args)
-        r = read(filters("7d"), all_rows=True, include_rows="table" in selected)
+        r = build_report(report_filters("7d"), all_rows=True, include_rows="table" in selected)
         dates = [datetime.fromisoformat(r[key]).strftime("%Y%m%d-%H%M%S") for key in ("start", "end")]
         return send_file(pdf.build(r, selected, columns), mimetype="application/pdf", as_attachment=True,
                          download_name="Melek-id_"+"_".join(dates)+"_WIB.pdf")
 
+    # Preferensi pengguna dan suara alarm
     @app.route("/api/settings", methods=["GET", "POST"])
     def settings():
         if request.method == "POST":
@@ -183,9 +190,10 @@ def create_app(data_dir=None, upload_dir=None):
     def alarm_file(name):
         return send_from_directory(uploads, name, max_age=0)
 
+    # Ringkasan dan percakapan Gemini
     @app.post("/api/ai/insight")
     def ai_insight():
-        return jsonify(ai.ask([{"role": "user", "text": ai.INSIGHT_PROMPT}], read(filters())))
+        return jsonify(ai.ask([{"role": "user", "text": ai.INSIGHT_PROMPT}], build_report(report_filters())))
 
     @app.post("/api/ai/chat")
     def ai_chat():
@@ -195,7 +203,7 @@ def create_app(data_dir=None, upload_dir=None):
                 isinstance(m, dict) and m.get("role") in ("user", "model")
                 and isinstance(m.get("text"), str) and m["text"].strip() for m in messages):
             return jsonify(error="Tulis pertanyaan terlebih dahulu."), 400
-        return jsonify(ai.ask(messages, read(filters())))
+        return jsonify(ai.ask(messages, build_report(report_filters())))
 
     @app.context_processor
     def defaults():

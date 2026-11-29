@@ -14,12 +14,16 @@ Buka http://127.0.0.1:5000 dan klik **Mulai pantau**. Jalankan satu proses serve
 
 ### Pemasangan dari awal
 
+Pasang Python 3.13 64-bit terlebih dahulu. Buat `.venv` baru setelah menyalin proyek ke komputer lain.
+
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
-New-Item -ItemType Directory -Force data\models | Out-Null
-$modelUrl = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
-Invoke-WebRequest -UseBasicParsing -Uri $modelUrl -OutFile data\models\face_landmarker.task
+if (!(Test-Path data\models\face_landmarker.task)) {
+    New-Item -ItemType Directory -Force data\models | Out-Null
+    $modelUrl = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
+    Invoke-WebRequest -UseBasicParsing -Uri $modelUrl -OutFile data\models\face_landmarker.task
+}
 Get-FileHash data\models\face_landmarker.task -Algorithm SHA256
 .\.venv\Scripts\python.exe app.py
 ```
@@ -27,6 +31,28 @@ Get-FileHash data\models\face_landmarker.task -Algorithm SHA256
 SHA-256 model versi 1 adalah `64184E229B263107BC2B804C6625DB1341FF2BB731874B0BCC2FE6544E0BC9FF`. Hanya pemasangan awal dan permintaan Gemini yang memerlukan internet. Font Plus Jakarta Sans disertakan dengan lisensi di `static/fonts/OFL.txt`.
 
 Jalur deteksi memakai MediaPipe Tasks dalam mode VIDEO dengan satu wajah. Versi yang diperiksa pada Windows x64 dan Python 3.13.7 ialah MediaPipe 0.10.32, OpenCV contrib 4.12.0.88, NumPy 2.2.6 dan ReportLab 4.4.10. Paket OpenCV contrib menyediakan modul `cv2`. [Face Landmarker untuk Python](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/python) · [MediaPipe](https://pypi.org/project/mediapipe/0.10.32/) · [OpenCV](https://pypi.org/project/opencv-contrib-python/4.12.0.88/) · [NumPy](https://pypi.org/project/numpy/2.2.6/) · [ReportLab](https://pypi.org/project/reportlab/4.4.10/)
+
+## Struktur program
+
+| File | Tanggung jawab |
+|---|---|
+| `app.py` | Membuat aplikasi Flask dan menghubungkan halaman serta API ke modul di bawah. |
+| `core/detector.py` | Membaca webcam, mengambil landmark MediaPipe, dan menghitung EAR/MAR. |
+| `core/tracking.py` | Menentukan status dari ambang dan durasi serta mengelola episode. |
+| `core/config.py` | Menyimpan nilai ambang dan membaca preferensi alarm. |
+| `core/store.py` | Menyimpan sesi dan kejadian ke SQLite. |
+| `core/reports.py` | Memfilter kejadian dan mengelompokkan data per interval WIB. |
+| `core/pdf.py` dan `core/ai.py` | Membuat PDF dan meminta ringkasan Gemini dari agregat laporan. |
+| `templates/` dan `static/` | Menampilkan video, status, pengaturan, grafik, dan tabel di browser. |
+| `demo.py` dan `tests/` | Menyiapkan data sintetis untuk demo dan memverifikasi perilaku aplikasi. |
+
+Ikuti [panduan presentasi](docs/presentasi.md) untuk rumus, alur program, prosedur uji ambang, dan urutan demo. Untuk menampilkan grafik dan PDF dengan riwayat sintetis, jalankan:
+
+```powershell
+.\.venv\Scripts\python.exe demo.py
+```
+
+Buka http://127.0.0.1:5001/riwayat. Riwayat demo memakai database sementara yang terpisah dari riwayat pribadi.
 
 ## Ambang dan alarm
 
@@ -74,11 +100,13 @@ Isi `GEMINI_API_KEY` dan, bila perlu, `GEMINI_MODEL`, lalu mulai ulang server. A
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Uji browser opsional memerlukan Google Chrome yang sudah terpasang:
+Uji browser opsional bisa memakai Google Chrome atau Microsoft Edge:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install playwright
 .\.venv\Scripts\python.exe -m tests.browser_check
+# Gunakan Edge jika Chrome belum terpasang:
+.\.venv\Scripts\python.exe -m tests.browser_check --browser msedge
 ```
 
-Tes memakai direktori dan SQLite sementara, stream kamera sintetis, serta respons Gemini simulasi. Uji Chrome memeriksa Dashboard, Riwayat, ekspor, dan alarm pada koneksi putus. Untuk memeriksa perangkat fisik, mulai sesi di laptop, coba kedipan singkat dan penutupan mata lebih dari 1,5 detik, lalu buka mata. Coba menguap dan keluar dari bingkai. Periksa waktu, durasi dan nilai di Riwayat, serta dengarkan alarm lewat speaker laptop.
+Tes memakai direktori dan SQLite sementara, stream kamera sintetis, serta respons Gemini simulasi. Uji browser memeriksa Dashboard, Riwayat, ekspor, dan alarm pada koneksi putus. Untuk memeriksa perangkat fisik, mulai sesi di laptop, coba kedipan singkat dan penutupan mata lebih dari 1,5 detik, lalu buka mata. Coba menguap dan keluar dari bingkai. Periksa waktu, durasi dan nilai di Riwayat, serta dengarkan alarm lewat speaker laptop.

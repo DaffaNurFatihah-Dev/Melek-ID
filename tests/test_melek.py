@@ -16,8 +16,8 @@ from werkzeug.datastructures import MultiDict
 
 from app import create_app
 from core import config, reports
-from core.detector import Tracking
 from core.store import Store, WIB, stamp
+from core.tracking import Tracking
 
 
 class LocalApp(unittest.TestCase):
@@ -132,7 +132,6 @@ class LocalApp(unittest.TestCase):
             t.observe(self.start+offset,.1,.1)
         r = reports.report(self.db,{"period":"active"},t.session)
         self.assertEqual((r["seconds"],r["total"]),(2,1))
-        recovered = Store(self.db.path)
         recovered = Store(self.db.path)
         with recovered.connection() as db:
             s = db.execute("SELECT * FROM sessions").fetchone()

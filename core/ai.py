@@ -5,6 +5,7 @@ import os
 import requests
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 SYSTEM = ("Jawab dengan teks biasa yang singkat dalam bahasa Indonesia berdasarkan agregat visual Melek id pada periode terpilih. "
           "Bedakan indikasi visual dari diagnosis dan kamera aktif dari jeda. Sebutkan keterbatasan "
           "cakupan data lama. Jangan menyimpulkan tingkat kesehatan atau fokus dari hitungan kejadian.")
@@ -20,7 +21,7 @@ def ask(messages, report):
     body = {"systemInstruction": {"parts": [{"text": SYSTEM + "\n" + json.dumps(aggregate, ensure_ascii=False)}]},
             "contents": [{"role": m["role"], "parts": [{"text": m["text"]}]} for m in messages]}
     try:
-        r = requests.post(URL.format(model=os.getenv("GEMINI_MODEL") or "gemini-3.8-flash"),
+        r = requests.post(URL.format(model=os.getenv("GEMINI_MODEL") or DEFAULT_MODEL),
                           headers={"x-goog-api-key": key}, json=body, timeout=(5, 40))
         r.raise_for_status()
         parts = r.json()["candidates"][0]["content"]["parts"]

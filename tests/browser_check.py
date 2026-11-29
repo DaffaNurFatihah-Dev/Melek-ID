@@ -1,4 +1,4 @@
-"""Uji Chrome lokal secara headless. Jalankan dari root dengan python -m tests.browser_check."""
+"""Uji browser lokal secara headless. Jalankan dengan python -m tests.browser_check."""
 import argparse
 import logging
 import tempfile
@@ -53,11 +53,11 @@ def check_live_table(page, url, store, session, start):
             db.execute("DELETE FROM events WHERE id=?",(event,))
 
 
-def check(port, screenshots, store, session, start):
+def check(port, screenshots, store, session, start, browser_channel):
     url = f"http://127.0.0.1:{port}"
     errors = []
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="chrome",headless=True)
+        browser = playwright.chromium.launch(channel=browser_channel, headless=True)
         for width, height in [(1366,768),(390,844),(360,740)]:
             page = browser.new_page(viewport={"width":width,"height":height},locale="id-ID")
             page.on("pageerror",lambda exc:errors.append(str(exc)))
@@ -154,6 +154,7 @@ def check(port, screenshots, store, session, start):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--browser", choices=("chrome", "msedge"), default="chrome")
     args = parser.parse_args()
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
@@ -172,7 +173,7 @@ if __name__ == "__main__":
         thread = Thread(target=server.serve_forever,daemon=True)
         thread.start()
         try:
-            check(server.server_port,args.screenshots,store,session,today)
+            check(server.server_port, args.screenshots, store, session, today, args.browser)
         finally:
             server.shutdown()
             thread.join()
