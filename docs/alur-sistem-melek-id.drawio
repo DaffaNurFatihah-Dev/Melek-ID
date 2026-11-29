@@ -1,0 +1,575 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" pages="6" compressed="false">
+  <diagram id="overview" name="01 Ringkasan">
+    <mxGraphModel dx="1440" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0" background="#F7FAF7">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#F7FAF7;strokeColor=none;selectable=0;locked=1;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1440" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="rail" value="" style="fillColor=#368064;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="34" width="62" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="brand" value="MELEK ID  /  ARSITEKTUR SISTEM" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="130" y="23" width="420" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Alur utama Melek id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#15322E;fontSize=43;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="52" width="1332" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Dari satu webcam ke status langsung, riwayat, laporan, dan alarm ESP32." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=19;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="122" width="1332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-line" value="" style="fillColor=#BCD0C2;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="842" width="1336" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="Kode  /  app.py · core/detector.py · core/tracking.py · core/reports.py" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=14;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="851" width="1200" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="number" value="01 / 06" style="text;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontColor=#32604F;fontSize=15;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="851" width="98" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="local" value="AKUISISI DAN KEPUTUSAN DI LAPTOP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="174" width="600" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="webcam" value="&lt;b style=&quot;font-size:21px;color:#234A76&quot;&gt;Webcam&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Kamera default indeks 0&lt;br&gt;Mode diminta 1280 × 720&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="210" width="237" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="detector" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;Detektor&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;OpenCV + MediaPipe&lt;br&gt;Frame dan landmark wajah&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="365" y="210" width="251" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="track" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;Tracking&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Ambang EAR/MAR&lt;br&gt;dan durasi kondisi&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="695" y="210" width="270" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="status" value="&lt;b style=&quot;font-size:21px;color:#234A76&quot;&gt;Status langsung&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;GET /api/status&lt;br&gt;Status, rasio, durasi, pengaturan alarm&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="210" width="328" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboard" value="&lt;b style=&quot;font-size:21px;color:#234A76&quot;&gt;Dashboard&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;/api/start dan /api/stop&lt;br&gt;/video_feed menayangkan JPEG&lt;br&gt;Panel 16:9 dan layar penuh&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="408" width="309" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="&lt;b style=&quot;font-size:21px;color:#475824&quot;&gt;SQLite&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;data/melek.db&lt;br&gt;Sesi kamera dan episode&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F1F5DB;strokeColor=#B7C78E;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="695" y="407" width="270" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="audio" value="&lt;b style=&quot;font-size:20px;color:#724A16&quot;&gt;Status dan alarm browser&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Kartu status dari polling&lt;br&gt;Bunyi saat indikasi kantuk&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="407" width="328" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="report" value="&lt;b style=&quot;font-size:21px;color:#475824&quot;&gt;Laporan lokal&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;reports.py&lt;br&gt;Filter WIB dan agregat per interval&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F1F5DB;strokeColor=#B7C78E;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="695" y="606" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="history" value="&lt;b style=&quot;font-size:21px;color:#234A76&quot;&gt;Riwayat dan PDF&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Grafik dan tabel di browser&lt;br&gt;Laporan PDF lewat /laporan.pdf&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="606" width="309" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="esp" value="&lt;b style=&quot;font-size:21px;color:#724A16&quot;&gt;ESP32 di Wokwi&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Bridge serial → buzzer dan LED&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="553" width="328" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" value="&lt;b style=&quot;font-size:21px;color:#503C79&quot;&gt;Gemini&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Agregat periode dan teks percakapan&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F2EEFA;strokeColor=#C0ACDF;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="674" width="328" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="frame" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="webcam" target="detector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="EAR / MAR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="detector" target="track">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="snapshot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="track" target="status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="mulai / berhenti" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.29;entryY=1;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="dashboard" target="detector">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="130" y="347" />
+              <mxPoint x="437" y="347" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="MJPEG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.73;exitY=1;exitDx=0;exitDy=0;entryX=0.73;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="detector" target="dashboard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="548" y="378" />
+              <mxPoint x="278" y="378" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="checkpoint" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="track" target="storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="data WIB" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="storage" target="report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="tren, tabel, dan PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="report" target="history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="agregat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=1;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="report" target="ai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="status HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="status" target="audio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="status" target="esp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1413" y="260" />
+              <mxPoint x="1413" y="593" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="esp-label" value="Bridge membaca /api/status secara terpisah" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#724A16;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1057" y="522" width="331" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="privacy" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;Data yang tersimpan&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;SQLite menyimpan sesi dan episode. Gambar diproses di memori.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="769" width="913" height="54" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="camera" name="02 Kamera dan deteksi">
+    <mxGraphModel dx="1440" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0" background="#F7FAF7">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#F7FAF7;strokeColor=none;selectable=0;locked=1;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1440" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="rail" value="" style="fillColor=#368064;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="34" width="62" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="brand" value="MELEK ID  /  ARSITEKTUR SISTEM" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="130" y="23" width="420" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Kamera dan aturan deteksi" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#15322E;fontSize=43;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="52" width="1332" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Setiap frame menghasilkan pratinjau. Sampel dengan landmark valid juga menghasilkan EAR dan MAR." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=19;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="122" width="1332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-line" value="" style="fillColor=#BCD0C2;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="842" width="1336" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="Kode  /  core/detector.py · core/tracking.py · core/config.py · static/js/dashboard.js" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=14;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="851" width="1200" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="number" value="02 / 06" style="text;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontColor=#32604F;fontSize=15;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="851" width="98" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="&lt;b style=&quot;font-size:20px;color:#234A76&quot;&gt;Mulai pantau&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;POST /api/start&lt;br&gt;Mulai thread detektor&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="184" width="210" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="frame" value="&lt;b style=&quot;font-size:20px;color:#234F3B&quot;&gt;OpenCV&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Minta 1280 × 720&lt;br&gt;Cerminkan frame&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="316" y="184" width="252" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="model" value="&lt;b style=&quot;font-size:20px;color:#234F3B&quot;&gt;MediaPipe&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;BGR → RGB&lt;br&gt;Face Landmarker mode VIDEO&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="624" y="184" width="234" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="ratio" value="&lt;b style=&quot;font-size:20px;color:#234F3B&quot;&gt;Ukur pada koordinat piksel&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;EAR = rata-rata rasio kedua mata&lt;br&gt;MAR = jarak antar bibir ÷ lebar mulut&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="914" y="184" width="474" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="start" target="frame">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="frame" target="model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="model" target="ratio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="preview" value="&lt;b style=&quot;font-size:20px;color:#234A76&quot;&gt;Pratinjau 16:9&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;/video_feed · JPEG dan titik opsional&lt;br&gt;object-fit: contain menjaga tepi gambar&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="356" width="392" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" value="&lt;b style=&quot;font-size:20px;color:#234F3B&quot;&gt;Sampel rasio valid?&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Wajah terdeteksi dan kedua nilai dapat dipakai.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="914" y="356" width="474" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="lost" value="&lt;b style=&quot;font-size:19px;color:#783F35&quot;&gt;TIDAK_ADA_WAJAH&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Reset timer mata dan mulut.&lt;br&gt;Tutup episode pada sampel valid terakhir.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F5EAE7;strokeColor=#D2A59B;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="517" y="356" width="330" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="frame" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="frame" target="preview">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="442" y="321" />
+              <mxPoint x="248" y="321" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="ratio" target="valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="valid" target="lost">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="parallel" value="JALANKAN KEDUA PEMERIKSAAN UNTUK SETIAP SAMPEL VALID" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="517" y="474" width="700" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="eye" value="&lt;b style=&quot;font-size:21px;color:#724A16&quot;&gt;Mata tertutup&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;EAR &amp;lt; 0,20 → MENUTUP&lt;br&gt;≥ 1,5 detik → NGANTUK&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="517" y="548" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="mouth" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;Mulut terbuka&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;MAR &amp;gt; 0,60 → MEMBUKA&lt;br&gt;≥ 1,0 detik → MENGUAP&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="548" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.27;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="valid" target="eye">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1042" y="517" />
+              <mxPoint x="707" y="517" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.81;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="valid" target="mouth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1298" y="517" />
+              <mxPoint x="1198" y="517" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fallback" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;Mode kamera bawaan&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Jika mode 16:9 gagal mengirim frame pertama,&lt;br&gt;webcam dibuka lagi dengan mode bawaan.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="548" width="392" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;Cara membaca status&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Tanpa kondisi aktif, tampil NORMAL. Bila keduanya terkonfirmasi, NGANTUK menjadi status utama dan kedua episode bisa tercatat.&lt;br&gt;Durasi memakai waktu monotonic. Ketika kondisi pulih, timer terkait direset.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="713" width="1336" height="102" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="storage" name="03 Sesi dan SQLite">
+    <mxGraphModel dx="1440" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0" background="#F7FAF7">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#F7FAF7;strokeColor=none;selectable=0;locked=1;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1440" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="rail" value="" style="fillColor=#368064;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="34" width="62" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="brand" value="MELEK ID  /  ARSITEKTUR SISTEM" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="130" y="23" width="420" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Siklus sesi dan penyimpanan SQLite" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#15322E;fontSize=43;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="52" width="1332" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Sesi mencatat cakupan kamera. Episode mencatat kondisi yang memenuhi ambang dan durasi." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=19;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="122" width="1332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-line" value="" style="fillColor=#BCD0C2;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="842" width="1336" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="Kode  /  core/tracking.py · core/database.py · app.py" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=14;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="851" width="1200" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="number" value="03 / 06" style="text;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontColor=#32604F;fontSize=15;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="851" width="98" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="first" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;Frame pertama&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Store.start() membuat sesi&lt;br&gt;started = last_seen&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="185" width="355" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="write" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;Sesi berjalan&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Checkpoint sekitar tiap detik dan&lt;br&gt;saat konfirmasi episode berubah&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="544" y="185" width="355" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="&lt;b style=&quot;font-size:21px;color:#783F35&quot;&gt;Sesi selesai&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Stop, kamera putus, atau jeda &amp;gt; 3 dtk&lt;br&gt;ended = waktu frame terakhir&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F5EAE7;strokeColor=#D2A59B;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1033" y="185" width="355" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="frame berikutnya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="first" target="write">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="pemantauan terputus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="write" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="schema" value="STRUKTUR data/melek.db" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#475824;fontSize=15;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="337" width="900" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sessions" value="&lt;b style=&quot;font-size:24px;color:#475824&quot;&gt;sessions&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:18px;color:#405750&quot;&gt;id · primary key&lt;br&gt;started · frame pertama&lt;br&gt;last_seen · frame terakhir yang tersimpan&lt;br&gt;ended · kosong selama pemantauan aktif&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F1F5DB;strokeColor=#B7C78E;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="389" width="394" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="events" value="&lt;b style=&quot;font-size:24px;color:#475824&quot;&gt;events&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:18px;color:#405750&quot;&gt;id · primary key     session_id · referensi ke sesi&lt;br&gt;ts · waktu mulai     tipe · NGANTUK / MENGUAP&lt;br&gt;duration · detik     value · EAR minimum / MAR maksimum&lt;br&gt;detail · keterangan ambang yang memicu&lt;br&gt;Unik per (session_id, ts, tipe)&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F1F5DB;strokeColor=#B7C78E;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="651" y="389" width="737" height="238" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="1 ke banyak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="sessions" target="events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="checkpoint" value="&lt;b style=&quot;font-size:18px;color:#234F3B&quot;&gt;Satu baris per episode&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Episode yang sama memperbarui durasi dan nilai ekstrem.&lt;br&gt;Wajah hilang menutup episode, sesi kamera tetap berjalan.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="678" width="432" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="recover" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;Pemulihan setelah proses putus&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Saat startup, sesi terbuka ditutup pada last_seen.&lt;br&gt;Migrasi menambah kolom yang belum ada.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="506" y="678" width="426" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="clear" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;Hapus semua kejadian&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Dialog mengonfirmasi DELETE /api/events.&lt;br&gt;Bisa dijalankan saat berhenti. Sesi tetap tersimpan.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="954" y="678" width="434" height="140" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="report" name="04 Riwayat dan PDF">
+    <mxGraphModel dx="1440" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0" background="#F7FAF7">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#F7FAF7;strokeColor=none;selectable=0;locked=1;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1440" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="rail" value="" style="fillColor=#368064;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="34" width="62" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="brand" value="MELEK ID  /  ARSITEKTUR SISTEM" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="130" y="23" width="420" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Filter, grafik, dan laporan PDF" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#15322E;fontSize=43;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="52" width="1332" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Grafik, tabel, PDF, dan ringkasan AI memakai perhitungan dari reports.py." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=19;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="122" width="1332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-line" value="" style="fillColor=#BCD0C2;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="842" width="1336" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="Kode  /  core/reports.py · core/report_pdf.py · static/js/trend.js · static/js/history.js" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=14;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="851" width="1200" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="number" value="04 / 06" style="text;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontColor=#32604F;fontSize=15;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="851" width="98" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="filter" value="&lt;b style=&quot;font-size:21px;color:#234A76&quot;&gt;Filter periode dalam WIB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Hari ini, 7 atau 30 hari, sesi aktif,&lt;br&gt;atau tanggal/jam khusus&lt;br&gt;Tipe semua, NGANTUK, atau MENGUAP&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="204" width="398" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="snapshot" value="&lt;b style=&quot;font-size:21px;color:#475824&quot;&gt;Snapshot SQLite&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;events → saring berdasarkan waktu mulai&lt;br&gt;sessions → potong durasi pada batas periode&lt;br&gt;Rentang mulai inklusif, selesai eksklusif&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F1F5DB;strokeColor=#B7C78E;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="520" y="204" width="398" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="bins" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;Agregasi per interval&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Menit, jam, hari, atau otomatis&lt;br&gt;Hitung kejadian dan irisan waktu kamera&lt;br&gt;Maksimum 480 interval&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="990" y="204" width="398" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="filter" target="snapshot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="snapshot" target="bins">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="outputs" value="KELUARAN DARI HASIL FILTER YANG SAMA" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="428" width="750" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="trend" value="&lt;b style=&quot;font-size:21px;color:#234A76&quot;&gt;Dashboard dan Riwayat&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Grafik diperbarui sekitar 2 detik&lt;br&gt;Batang jumlah dan penanda cakupan kamera&lt;br&gt;Tabel 10, 25, 50, atau 100 baris&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="524" width="398" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="pdf" value="&lt;b style=&quot;font-size:21px;color:#475824&quot;&gt;Laporan PDF A4&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Pratinjau jumlah dan periode&lt;br&gt;Ekspor bagian dan kolom yang dipilih&lt;br&gt;Tabel mencakup semua hasil filter&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F1F5DB;strokeColor=#B7C78E;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="520" y="524" width="398" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="insight" value="&lt;b style=&quot;font-size:21px;color:#503C79&quot;&gt;Ringkasan periode&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Total, durasi kamera, dan interval puncak&lt;br&gt;Tersedia di halaman Analisis AI&lt;br&gt;Agregat bisa menjadi konteks Gemini&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F2EEFA;strokeColor=#C0ACDF;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="990" y="524" width="398" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="bins" target="trend">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1071" y="478" />
+              <mxPoint x="251" y="478" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="bins" target="pdf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1189" y="497" />
+              <mxPoint x="719" y="497" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.81;exitY=1;exitDx=0;exitDy=0;entryX=0.81;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="bins" target="insight">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="example" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;Contoh membaca tren 08.00–09.00 WIB&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Kamera aktif 12 menit dengan 0 kejadian berarti ada pemantauan selama 12 menit. Jika cakupan kosong, interval itu belum memiliki catatan pemantauan.&lt;br&gt;Kejadian tepat pada 09.00 masuk ke interval berikutnya.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="720" width="1336" height="95" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ai" name="05 Gemini dan chat">
+    <mxGraphModel dx="1440" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0" background="#F7FAF7">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#F7FAF7;strokeColor=none;selectable=0;locked=1;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1440" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="rail" value="" style="fillColor=#368064;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="34" width="62" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="brand" value="MELEK ID  /  ARSITEKTUR SISTEM" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="130" y="23" width="420" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Analisis Gemini dan chat saat navigasi" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#15322E;fontSize=43;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="52" width="1332" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Laporan lokal tersedia langsung. Permintaan Gemini berjalan di latar dengan ID job." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=19;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="122" width="1332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-line" value="" style="fillColor=#BCD0C2;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="842" width="1336" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="Kode  /  static/js/analysis.js · app.py · core/analysis_jobs.py · core/gemini.py" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=14;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="851" width="1200" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="number" value="05 / 06" style="text;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontColor=#32604F;fontSize=15;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="851" width="98" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ask" value="&lt;b style=&quot;font-size:21px;color:#234A76&quot;&gt;Analisis atau chat&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Terapkan rentang WIB.&lt;br&gt;Kirim ID job melalui POST /api/ai/insight&lt;br&gt;atau POST /api/ai/chat.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="194" width="350" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="flask" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;Flask membuat job&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Ambil agregat periode dari reports.py&lt;br&gt;Simpan job di memori dan balas 202 pending&lt;br&gt;ID yang sama merujuk job yang sama.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="533" y="194" width="367" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" value="&lt;b style=&quot;font-size:21px;color:#503C79&quot;&gt;Thread AIJobs&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Panggil gemini.ask()&lt;br&gt;Simpan hasil di memori ketika selesai&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F2EEFA;strokeColor=#C0ACDF;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1031" y="194" width="357" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="POST + ID job" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="ask" target="flask">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="jalankan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="flask" target="worker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="page" value="&lt;b style=&quot;font-size:20px;color:#234A76&quot;&gt;Pindah halaman atau reload&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Browser menyimpan progres, ringkasan,&lt;br&gt;dan chat pada localStorage untuk origin ini.&lt;br&gt;Saat kembali, halaman membaca ID job.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="410" width="350" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="poll" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;Ambil status job&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;GET /api/ai/jobs/&amp;lt;job_id&amp;gt;&lt;br&gt;Selama halaman terlihat, cek tiap 1,2 detik.&lt;br&gt;Hasil selesai ditampilkan dan disimpan.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="533" y="410" width="367" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="provider" value="&lt;b style=&quot;font-size:21px;color:#503C79&quot;&gt;Gemini API&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Input berupa agregat dan teks percakapan.&lt;br&gt;Key dibaca oleh backend.&lt;br&gt;Balasan berupa teks.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F2EEFA;strokeColor=#C0ACDF;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1031" y="410" width="357" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="simpan progres" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="ask" target="page">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="lanjutkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="page" target="poll">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#785CA4;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="worker" target="provider">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="teks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#785CA4;dashed=1;exitX=0.83;exitY=0;exitDx=0;exitDy=0;entryX=0.83;entryY=1;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="provider" target="worker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1326" y="366" />
+              <mxPoint x="1326" y="349" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="hasil / pending" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=0.13;exitY=1;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="worker" target="poll">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1077" y="371" />
+              <mxPoint x="772" y="371" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="local" value="&lt;b style=&quot;font-size:18px;color:#234A76&quot;&gt;Penyimpanan browser&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Analisis: melek.ai.insight.v1&lt;br&gt;Chat: melek.ai.chat.v1&lt;br&gt;Hapus chat mengosongkan percakapan lokal.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="628" width="427" height="187" as="geometry" />
+        </mxCell>
+        <mxCell id="memory" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;Penyimpanan server&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Maksimum 4 job aktif dan 64 job tersimpan.&lt;br&gt;Hasil bisa diambil hingga 1 jam jika masih&lt;br&gt;tersimpan. Restart menghapus job di memori.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="505" y="628" width="426" height="187" as="geometry" />
+        </mxCell>
+        <mxCell id="local-report" value="&lt;b style=&quot;font-size:18px;color:#503C79&quot;&gt;Ringkasan lokal tetap tersedia&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;Kegagalan key, model, kuota, atau koneksi&lt;br&gt;menghasilkan pesan di halaman. Alarm&lt;br&gt;mengikuti aturan deteksi lokal.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F2EEFA;strokeColor=#C0ACDF;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="957" y="628" width="431" height="187" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="esp32" name="06 ESP32 dan buzzer">
+    <mxGraphModel dx="1440" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0" background="#F7FAF7">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="fillColor=#F7FAF7;strokeColor=none;selectable=0;locked=1;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1440" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="rail" value="" style="fillColor=#368064;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="34" width="62" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="brand" value="MELEK ID  /  ARSITEKTUR SISTEM" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="130" y="23" width="420" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Alarm ESP32 melalui serial Wokwi" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#15322E;fontSize=43;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="52" width="1332" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Laptop menentukan status alarm. Firmware membaca status dan mengatur keluaran GPIO." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=19;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="122" width="1332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="footer-line" value="" style="fillColor=#BCD0C2;strokeColor=none;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="842" width="1336" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="Kode  /  esp32_alarm/serial_bridge.py · esp32_alarm/src/main.cpp · esp32_alarm/diagram.json · esp32_alarm/wokwi.toml" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#405750;fontSize=14;fontStyle=0;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="851" width="1200" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="number" value="06 / 06" style="text;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontColor=#32604F;fontSize=15;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="851" width="98" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="status" value="&lt;b style=&quot;font-size:21px;color:#234A76&quot;&gt;Flask /api/status&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;running, status, alarm_enabled,&lt;br&gt;dan alarm_volume&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#EDF4FE;strokeColor=#98B3DB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="186" width="338" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;Bridge Python&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Baca status setiap ~0,35 detik + HTTP&lt;br&gt;Kirim satu baris per perintah&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="549" y="186" width="342" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="board" value="&lt;b style=&quot;font-size:21px;color:#724A16&quot;&gt;Firmware ESP32&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Parse ASCII berakhiran newline&lt;br&gt;Mode IDLE, ALARM, OFFLINE&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1048" y="186" width="340" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTP JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="status" target="bridge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Serial · 115200 baud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="bridge" target="board">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="serial" value="Transport simulasi   rfc2217://127.0.0.1:4000" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#724A16;fontSize=16;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="549" y="323" width="839" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="mode" value="PEMETAAN STATUS OLEH BRIDGE DAN RESPONS FIRMWARE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#32604F;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="375" width="735" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="alarm" value="&lt;b style=&quot;font-size:21px;color:#724A16&quot;&gt;ALARM&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Kamera aktif + NGANTUK + alarm aktif&lt;br&gt;+ volume di atas nol&lt;br&gt;Pulsa 250 ms setiap 900 ms, nada 1.600 Hz&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="416" width="404" height="153" as="geometry" />
+        </mxCell>
+        <mxCell id="idle" value="&lt;b style=&quot;font-size:21px;color:#234F3B&quot;&gt;IDLE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;Status dapat dibaca dan syarat alarm&lt;br&gt;belum terpenuhi.&lt;br&gt;Buzzer dan LED mati.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#E6F4EB;strokeColor=#95BFA6;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="518" y="416" width="404" height="153" as="geometry" />
+        </mxCell>
+        <mxCell id="offline" value="&lt;b style=&quot;font-size:21px;color:#783F35&quot;&gt;OFFLINE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#405750&quot;&gt;HTTP gagal atau status tidak valid.&lt;br&gt;Firmware juga masuk OFFLINE setelah 2 detik&lt;br&gt;tanpa IDLE atau ALARM yang sah.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#F5EAE7;strokeColor=#D2A59B;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="984" y="416" width="404" height="153" as="geometry" />
+        </mxCell>
+        <mxCell id="wires" value="SAMBUNGAN RANGKAIAN VIRTUAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#724A16;fontSize=14;fontStyle=1;spacing=0;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="612" width="530" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="pin25" value="&lt;b style=&quot;font-size:18px;color:#724A16&quot;&gt;GPIO25&lt;/b&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="660" width="150" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="piezo" value="&lt;b style=&quot;font-size:18px;color:#724A16&quot;&gt;Piezo&lt;/b&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="296" y="660" width="203" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="gnd1" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;GND&lt;/b&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="591" y="660" width="156" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="pin26" value="&lt;b style=&quot;font-size:18px;color:#724A16&quot;&gt;GPIO26&lt;/b&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="52" y="753" width="150" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="resistor" value="&lt;b style=&quot;font-size:18px;color:#724A16&quot;&gt;Resistor 220 Ω&lt;/b&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="296" y="753" width="203" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="led" value="&lt;b style=&quot;font-size:18px;color:#724A16&quot;&gt;LED&lt;/b&gt;" style="rounded=1;arcSize=14;fillColor=#FFF2DD;strokeColor=#D7AF70;strokeWidth=1.2;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="591" y="753" width="156" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="gnd2" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;GND&lt;/b&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=center;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="828" y="753" width="129" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="pin25" target="piezo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="piezo" target="gnd1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="pin26" target="resistor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="anoda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="resistor" target="led">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="katoda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#516C65;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;html=1;fontFamily=Arial;fontSize=14;fontColor=#31564C;labelBackgroundColor=#F7FAF7;" edge="1" parent="1" source="led" target="gnd2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="demo" value="&lt;b style=&quot;font-size:18px;color:#15322E&quot;&gt;Uji tanpa webcam&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#405750&quot;&gt;serial_bridge.py --demo&lt;br&gt;IDLE 4 dtk → ALARM 4 dtk → OFFLINE 3 dtk&lt;br&gt;Saat ALARM, Ctrl+C untuk melihat timeout.&lt;/span&gt;" style="rounded=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#C4D5CB;strokeWidth=1.2;align=left;verticalAlign=middle;spacingLeft=15;spacingRight=15;overflow=hidden;html=1;fontFamily=Arial;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="654" width="384" height="157" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -19,6 +19,8 @@ Melek id memantau indikasi kantuk dan menguap pada satu wajah melalui webcam. Da
 
 ## Arsitektur sistem
 
+Buka [diagram sistem yang bisa diedit di draw.io](alur-sistem-melek-id.drawio) untuk melihat alur utama, deteksi kamera, sesi dan SQLite, laporan, Gemini, serta alarm ESP32.
+
 ```text
 Webcam default
   │ frame
