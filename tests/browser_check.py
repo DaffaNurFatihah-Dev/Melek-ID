@@ -52,7 +52,7 @@ def check_camera_preview(page, url):
     status = {"running": False, "status": "NONAKTIF", "session": None, "durasi": 2,
               "ear": .28, "mar": .21, "error": "", "alarm": {"alarm_enabled": False}}
     frame = BytesIO()
-    Image.new("RGB", (640, 480), "#3c7566").save(frame, format="PNG")
+    Image.new("RGB", (1280, 720), "#3c7566").save(frame, format="PNG")
     page.route("**/api/status", lambda route: route.fulfill(json=status))
     page.route("**/video_feed?*", lambda route: route.fulfill(content_type="image/png", body=frame.getvalue()))
     page.goto(url)
@@ -63,7 +63,10 @@ def check_camera_preview(page, url):
         idle = page.locator("#camera-frame").bounding_box()
         status.update(running=True, status="NORMAL", session=1)
         expect(page.locator("#video")).to_be_visible()
-        page.wait_for_function("document.querySelector('#video').naturalWidth === 640")
+        page.wait_for_function("""() => {
+            const frame = document.querySelector('#video');
+            return frame.naturalWidth === 1280 && frame.naturalHeight === 720;
+        }""")
         video = page.locator("#video").bounding_box()
         stage = page.locator("#camera-frame").bounding_box()
         assert abs(stage["width"] / stage["height"] - 16 / 9) < .01, stage
@@ -349,7 +352,7 @@ def check(port, screenshots, store, session, start, browser_channel):
         print("Alarm file kustom berhenti setelah kondisi selesai dan saat server tidak terjangkau.")
         print("Mulai pantau dan ganti nada alarm bekerja tanpa tombol suara tambahan.")
         print("Dialog hapus riwayat diuji untuk batal, kegagalan, dan penghapusan data sintetis.")
-        print("Panel webcam tetap 16:9 sebelum dan sesudah gambar 4:3 masuk. Mode layar penuh diuji.")
+        print("Gambar 16:9 memenuhi panel webcam pada desktop dan ponsel. Mode layar penuh diuji.")
 
 
 if __name__ == "__main__":

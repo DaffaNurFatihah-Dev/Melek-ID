@@ -12,7 +12,7 @@ Dari folder proyek, jika `.venv` dan `data/models/face_landmarker.task` sudah te
 
 Buka http://127.0.0.1:5000 dan klik **Mulai pantau**. Jalankan satu proses server untuk satu webcam dan satu database. Tombol **Berhenti pantau** mengakhiri sesi. Pindah halaman tetap memungkinkan pemantauan berjalan. Klik **Mulai pantau** juga menyiapkan audio browser. Saat berpindah halaman, browser dapat meminta interaksi lagi sebelum mengizinkan suara.
 
-Panel webcam selalu berukuran 16:9. Gambar mengikuti rasio asli kamera di dalam panel, sehingga sisi kosong dapat terlihat pada webcam 4:3. Gunakan **Layar penuh** untuk memperbesar seluruh gambar dan `Esc` untuk kembali, jika browser mendukungnya.
+Panel webcam selalu berasio 16:9. Aplikasi meminta frame 1280 × 720 agar video memenuhi panel dengan proporsi asli dan seluruh frame terlihat. Jika kamera mengirim rasio lain, panel tetap menampilkan seluruh gambar dengan ruang di sisinya. Gunakan **Layar penuh** untuk memperbesar gambar dan `Esc` untuk kembali, jika browser mendukungnya.
 
 ### Pemasangan dari awal
 
@@ -51,7 +51,7 @@ Untuk menjelaskan alur, mulai dari `app.py`, lanjut ke kamera dan keputusan dete
 | `templates/` dan `static/` | Menampilkan video, status, pengaturan, grafik, dan tabel di browser. |
 | `esp32_alarm/serial_bridge.py` → `esp32_alarm/src/main.cpp` | Meneruskan status Flask ke firmware yang menggerakkan buzzer dan LED. |
 
-`demo.py` membuka riwayat sintetis untuk latihan. `docs/` menyimpan [panduan presentasi](docs/presentasi.md) dan [contoh laporan PDF](docs/contoh-laporan-sintetis.pdf). `tests/` berisi verifikasi aplikasi, browser, dan bridge ESP32. Folder data lokal dan hasil build dibuat atau diisi saat setup.
+`demo.py` membuka riwayat sintetis untuk latihan. Buka [dokumentasi teknis lengkap](docs/dokumentasi-teknis.md) untuk diagram arsitektur, penjelasan tiap file, referensi API, penyimpanan, dan pengujian. Lihat juga [panduan presentasi](docs/presentasi.md) dan [contoh laporan PDF](docs/contoh-laporan-sintetis.pdf). `tests/` berisi verifikasi aplikasi, browser, dan bridge ESP32. Folder data lokal dan hasil build dibuat atau diisi saat setup.
 
 Untuk menampilkan grafik dan PDF dengan riwayat sintetis, jalankan:
 

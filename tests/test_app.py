@@ -96,6 +96,7 @@ class LocalApp(unittest.TestCase):
             self.assertEqual(db.execute("SELECT count(*) FROM sessions WHERE ended=last_seen").fetchone()[0],2)
 
     def test_webcam_disconnect_finalizes_last_valid_measurement(self):
+        import cv2
         import numpy as np
         from types import SimpleNamespace
         from core.detector import MATA_KANAN, MATA_KIRI, MULUT
@@ -119,12 +120,31 @@ class LocalApp(unittest.TestCase):
             clock.time.return_value = self.start
             detector._loop()
         capture.assert_called_once_with(0)
+        cap.set.assert_any_call(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+        cap.set.assert_any_call(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+        cap.open.assert_not_called()
         cap.release.assert_called_once()
         self.assertFalse(detector.snapshot()["running"])
         self.assertIn("berhenti",detector.snapshot()["error"])
         r = reports.report(self.db,self.filters)
         self.assertEqual((r["total"],r["seconds"],r["rows"][0]["duration"]),(1,2,2))
         self.assertAlmostEqual(r["rows"][0]["value"],.1)
+
+    def test_webcam_recovers_when_widescreen_cannot_stream(self):
+        import numpy as np
+
+        model = Mock()
+        model.detect_for_video.return_value.face_landmarks = []
+        cap = Mock()
+        frame = np.zeros((48, 64, 3), dtype=np.uint8)
+        cap.read.side_effect = [(False, None), (True, frame), (False, None)]
+        detector = self.app.extensions["melek_detector"]
+        with patch("core.detector.open_model", return_value=nullcontext(model)), \
+             patch("cv2.VideoCapture", return_value=cap):
+            detector._loop()
+        cap.open.assert_called_once_with(0)
+        cap.release.assert_called_once()
+        model.detect_for_video.assert_called_once()
 
     def test_crash_recovery_and_active_filter(self):
         t = Tracking(self.db)

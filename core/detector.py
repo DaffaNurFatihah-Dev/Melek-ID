@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 MATA_KANAN = (33, 160, 158, 133, 153, 144)
 MATA_KIRI = (362, 385, 387, 263, 373, 380)
 MULUT = (78, 308, 13, 14)
+CAMERA_WIDTH, CAMERA_HEIGHT = 1280, 720
 
 
 def ear(points):
@@ -123,9 +124,14 @@ class Detector:
                 cap = cv2.VideoCapture(0)
                 if not cap.isOpened():
                     raise RuntimeError("Webcam default tidak bisa dibuka. Periksa izin kamera dan tutup aplikasi lain yang memakainya.")
+                cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAMERA_WIDTH)
+                cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAMERA_HEIGHT)
                 origin, wall, last_ms = time.monotonic(), time.time(), -1
                 while not self.stopping.is_set():
                     ok, frame = cap.read()
+                    # Jika mode 16:9 membuat pembacaan awal gagal, buka ulang dengan mode bawaan.
+                    if not ok and last_ms == -1 and cap.open(0):
+                        ok, frame = cap.read()
                     if not ok:
                         raise RuntimeError("Webcam berhenti mengirim gambar. Periksa koneksi kamera, lalu mulai lagi.")
                     clock = time.monotonic()

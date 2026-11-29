@@ -2,6 +2,8 @@
 
 Melek id mencatat indikasi visual berupa penutupan mata yang bertahan dan bukaan mulut yang menyerupai menguap. Dashboard memantau satu wajah, memberi alarm untuk indikasi kantuk, dan menyajikan riwayat yang bisa diperiksa per interval atau diekspor sebagai PDF. Gunakan istilah *indikasi visual* saat menjelaskan hasil.
 
+[Dokumentasi teknis lengkap](dokumentasi-teknis.md) memuat peta tiap file dan detail implementasi untuk persiapan tanya jawab.
+
 ## File yang dibuka saat demo
 
 1. [app.py](../app.py) menunjukkan halaman dan API yang menghubungkan tiap bagian.
