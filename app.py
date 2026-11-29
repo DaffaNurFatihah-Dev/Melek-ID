@@ -9,10 +9,10 @@ from tempfile import NamedTemporaryFile
 from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, render_template, request, send_file, send_from_directory
 
-from core import ai, config, pdf, reports
-from core.ai_jobs import AIJobs
+from core import config, gemini, report_pdf, reports
+from core.analysis_jobs import AIJobs
+from core.database import Store, WIB
 from core.detector import Detector
-from core.store import Store, WIB
 
 
 def create_app(data_dir=None, upload_dir=None):
@@ -160,7 +160,7 @@ def create_app(data_dir=None, upload_dir=None):
         selected, columns = reports.selection(request.args)
         r = build_report(report_filters("7d"), all_rows=True, include_rows="table" in selected)
         dates = [datetime.fromisoformat(r[key]).strftime("%Y%m%d-%H%M%S") for key in ("start", "end")]
-        return send_file(pdf.build(r, selected, columns), mimetype="application/pdf", as_attachment=True,
+        return send_file(report_pdf.build(r, selected, columns), mimetype="application/pdf", as_attachment=True,
                          download_name="Melek-id_"+"_".join(dates)+"_WIB.pdf")
 
     # Preferensi pengguna dan suara alarm
@@ -201,7 +201,7 @@ def create_app(data_dir=None, upload_dir=None):
     def answer_ai(messages, payload):
         job_id = payload.get("job_id") if isinstance(payload, dict) else None
         if job_id is None:
-            return jsonify(ai.ask(messages, build_report(report_filters())))
+            return jsonify(gemini.ask(messages, build_report(report_filters())))
         if not isinstance(job_id, str) or not re.fullmatch(r"[0-9a-f]{32}", job_id):
             return jsonify(error="ID permintaan AI tidak valid."), 400
         existing = ai_jobs.get(job_id)
@@ -213,7 +213,7 @@ def create_app(data_dir=None, upload_dir=None):
 
     @app.post("/api/ai/insight")
     def ai_insight():
-        return answer_ai([{"role": "user", "text": ai.INSIGHT_PROMPT}], request.get_json(silent=True))
+        return answer_ai([{"role": "user", "text": gemini.INSIGHT_PROMPT}], request.get_json(silent=True))
 
     @app.post("/api/ai/chat")
     def ai_chat():

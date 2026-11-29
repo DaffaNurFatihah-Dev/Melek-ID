@@ -1,4 +1,4 @@
-"""SQLite lokal. Timestamp baru ditulis sebagai waktu sipil WIB untuk kompatibilitas riwayat."""
+"""Simpan sesi dan kejadian ke SQLite dengan waktu lokal WIB."""
 import sqlite3
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone

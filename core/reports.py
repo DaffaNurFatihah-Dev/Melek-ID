@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta
 from math import ceil
 
-from .store import WIB
+from .database import WIB
 
 KINDS = {"NGANTUK": "Indikasi kantuk", "MENGUAP": "Menguap"}
 PERIODS = {"active": "Sesi aktif", "today": "Hari ini", "7d": "7 hari terakhir",

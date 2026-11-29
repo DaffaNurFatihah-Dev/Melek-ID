@@ -16,7 +16,7 @@ from werkzeug.datastructures import MultiDict
 
 from app import create_app
 from core import config, reports
-from core.store import Store, WIB, stamp
+from core.database import Store, WIB, stamp
 from core.tracking import Tracking
 
 
@@ -224,7 +224,7 @@ class LocalApp(unittest.TestCase):
         self.seed()
         messages = [{"role":"user","text":"Berapa kejadian?"},{"role":"model","text":"68"},
                     {"role":"user","text":"Berapa lama dipantau?"}]
-        with patch.dict(os.environ,{"GEMINI_API_KEY":"unit-test"}), patch("core.ai.requests.post") as send:
+        with patch.dict(os.environ,{"GEMINI_API_KEY":"unit-test"}), patch("core.gemini.requests.post") as send:
             send.return_value.json.return_value = {"candidates":[{"content":{"parts":[{"text":"41 menit 40 detik."}]}}]}
             result = self.client.post("/api/ai/chat",query_string=self.filters|{"tipe":"MENGUAP"},
                                       json={"messages":messages}).json
@@ -284,7 +284,7 @@ class LocalApp(unittest.TestCase):
                 r = self.client.post(route,json={"messages":[{"role":"user","text":"Ringkas"}]})
                 self.assertFalse(r.json["ok"])
             self.get_pdf(["summary"])
-        with patch.dict(os.environ,{"GEMINI_API_KEY":"unit-test"}), patch("core.ai.requests.post",side_effect=requests.Timeout) as send:
+        with patch.dict(os.environ,{"GEMINI_API_KEY":"unit-test"}), patch("core.gemini.requests.post",side_effect=requests.Timeout) as send:
             r = self.client.post("/api/ai/insight",query_string=self.filters|{"tipe":"MENGUAP"})
             self.assertFalse(r.json["ok"])
             body = send.call_args.kwargs["json"]["systemInstruction"]["parts"][0]["text"]

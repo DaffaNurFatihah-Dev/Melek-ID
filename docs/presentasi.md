@@ -2,6 +2,13 @@
 
 Melek id mencatat indikasi visual berupa penutupan mata yang bertahan dan bukaan mulut yang menyerupai menguap. Dashboard memantau satu wajah, memberi alarm untuk indikasi kantuk, dan menyajikan riwayat yang bisa diperiksa per interval atau diekspor sebagai PDF. Gunakan istilah *indikasi visual* saat menjelaskan hasil.
 
+## File yang dibuka saat demo
+
+1. [app.py](../app.py) menunjukkan halaman dan API yang menghubungkan tiap bagian.
+2. [detector.py](../core/detector.py) mengambil frame dan menghitung EAR/MAR. [tracking.py](../core/tracking.py) memutuskan kapan episode dimulai, terkonfirmasi, dan selesai.
+3. [database.py](../core/database.py) menyimpan sesi dan episode. [reports.py](../core/reports.py) mengolahnya menjadi interval yang dipakai grafik dan [laporan PDF](../core/report_pdf.py).
+4. [serial_bridge.py](../esp32_alarm/serial_bridge.py) mengirim perintah ke [firmware buzzer](../esp32_alarm/src/main.cpp) ketika ingin menunjukkan simulasi ESP32.
+
 ## Alur program
 
 ```text
@@ -61,13 +68,13 @@ Jika ambang salah memicu atau gagal menangkap kondisi, catat hasilnya. Sudut kam
 4. Buka **Ekspor laporan**, pilih grafik dan tabel, cek pratinjau, unduh dan buka PDF. PDF memuat semua kejadian yang cocok dengan filter meski layar hanya menampilkan satu halaman tabel.
 5. Jika ingin menunjukkan Gemini, buka **Analisis AI** dan pakai periode yang sama. Tunjukkan ringkasan lokal terlebih dahulu. Gemini menggunakan agregat laporan dan teks percakapan, sedangkan aturan EAR/MAR berjalan di laptop.
 
-Jika kamera atau audio tersendat, jalankan `python demo.py` dari virtual environment lalu buka `http://127.0.0.1:5001/riwayat`. Sebutkan bahwa riwayat tersebut berasal dari sampel rasio sintetis. Lanjutkan demo dari filter grafik dan ekspor PDF.
+Jika kamera atau audio tersendat, jalankan `python demo.py` dari virtual environment lalu buka `http://127.0.0.1:5001/riwayat`. Sebutkan bahwa riwayat tersebut berasal dari sampel rasio sintetis. Lanjutkan demo dari filter grafik dan ekspor PDF atau buka [contoh laporan](contoh-laporan-sintetis.pdf).
 
 ## Pembagian penjelasan
 
 - Penyaji pertama menjelaskan masalah, landmark, rumus, dan ambang sambil menunjukkan Dashboard.
 - Penyaji kedua meneruskan dari penyimpanan SQLite ke grafik, PDF, dan peran Gemini. Keduanya perlu bisa menjelaskan hubungan antara satu episode, satu baris riwayat, dan satu batang grafik.
-- Di laporan, isi pembagian pekerjaan berdasarkan kontribusi yang benar-benar dilakukan. Untuk kaitan elektro, jelaskan konteks yang kalian pilih dan simpan ESP32 sebagai usulan alarm embedded. Lampu atau buzzer virtual di Wokwi baru bisa disebut terintegrasi setelah benar-benar menerima dan merespons status dari aplikasi.
+- Di laporan, isi pembagian pekerjaan berdasarkan kontribusi yang benar-benar dilakukan. Untuk membahas elektro, perlihatkan kiriman status serial ke ESP32, keluaran GPIO untuk buzzer dan LED, serta batas waktu saat pengiriman berhenti. Gunakan label simulasi saat menampilkan Wokwi. Lihat [langkah menjalankan modul ESP32](../README.md#alarm-esp32-di-wokwi).
 
 ## Pertanyaan yang mungkin muncul
 
@@ -77,4 +84,4 @@ Jika kamera atau audio tersendat, jalankan `python demo.py` dari virtual environ
 | Kenapa memakai waktu dan bukan jumlah frame? | Kecepatan webcam dan pemrosesan bisa berubah. Durasi diukur dari waktu sampel sehingga aturan 1,5 detik tetap bisa dijelaskan pada FPS yang berbeda. |
 | Kalau mata tertutup selama tiga detik, berapa kali tercatat? | Satu kali. Episode diidentifikasi oleh sesi, waktu awal, dan jenisnya. Sampel berikutnya memperbarui durasi serta nilai ekstrem episode itu. |
 | Apakah Gemini menentukan kapan alarm menyala? | Alarm mengikuti status dari aturan lokal. Gemini hanya merangkum agregat laporan dan menjawab pertanyaan pengguna. |
-| Mengapa memakai Wokwi kalau nanti ada ESP32? | Wokwi bisa dipakai untuk menguji logika firmware dan respons keluaran virtual. Integrasi itu dapat menguji komunikasi dan kendali alarm, sementara hasil simulasi belum menunjukkan perilaku perangkat fisik. |
+| Apa yang dikerjakan ESP32? | ESP32 menerima status serial, membunyikan piezo, dan menyalakan LED jika kondisi alarm terpenuhi. Firmware mematikan kedua keluaran setelah dua detik tanpa status. Wokwi menunjukkan respons rangkaian virtual. |

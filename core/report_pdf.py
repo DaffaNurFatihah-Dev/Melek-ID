@@ -1,4 +1,4 @@
-"""Susun laporan A4 dari ringkasan, grafik vektor, dan tabel detail."""
+"""Susun PDF A4 dari ringkasan, grafik vektor, dan tabel detail."""
 from datetime import datetime
 from io import BytesIO
 from xml.sax.saxutils import escape

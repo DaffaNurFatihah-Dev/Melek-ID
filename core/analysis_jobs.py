@@ -3,7 +3,7 @@ import logging
 from threading import Lock, Thread
 from time import monotonic
 
-from . import ai
+from . import gemini
 
 logger = logging.getLogger(__name__)
 RESULT_TTL = 3600
@@ -47,7 +47,7 @@ class AIJobs:
 
     def _answer(self, job_id, messages, report):
         try:
-            result = ai.ask(messages, report)
+            result = gemini.ask(messages, report)
         except Exception:
             logger.exception("Gagal memproses permintaan Analisis AI")
             result = {"ok": False, "text": "Jawaban belum dapat dimuat. Coba lagi."}

@@ -12,6 +12,8 @@ Dari folder proyek, jika `.venv` dan `data/models/face_landmarker.task` sudah te
 
 Buka http://127.0.0.1:5000 dan klik **Mulai pantau**. Jalankan satu proses server untuk satu webcam dan satu database. Tombol **Berhenti pantau** mengakhiri sesi. Pindah halaman tetap memungkinkan pemantauan berjalan. Klik **Mulai pantau** juga menyiapkan audio browser. Saat berpindah halaman, browser dapat meminta interaksi lagi sebelum mengizinkan suara.
 
+Panel webcam selalu berukuran 16:9. Gambar mengikuti rasio asli kamera di dalam panel, sehingga sisi kosong dapat terlihat pada webcam 4:3. Gunakan **Layar penuh** untuk memperbesar seluruh gambar dan `Esc` untuk kembali, jika browser mendukungnya.
+
 ### Pemasangan dari awal
 
 Pasang Python 3.13 64-bit terlebih dahulu. Buat `.venv` baru setelah menyalin proyek ke komputer lain.
@@ -28,11 +30,13 @@ Get-FileHash data\models\face_landmarker.task -Algorithm SHA256
 .\.venv\Scripts\python.exe app.py
 ```
 
-SHA-256 model versi 1 adalah `64184E229B263107BC2B804C6625DB1341FF2BB731874B0BCC2FE6544E0BC9FF`. Hanya pemasangan awal dan permintaan Gemini yang memerlukan internet. Font Plus Jakarta Sans disertakan dengan lisensi di `static/fonts/OFL.txt`.
+SHA-256 model versi 1 adalah `64184E229B263107BC2B804C6625DB1341FF2BB731874B0BCC2FE6544E0BC9FF`. Pemantauan dan laporan berjalan lokal setelah pemasangan. Gemini dan Wokwi memerlukan internet. Font Plus Jakarta Sans disertakan dengan lisensi di `static/fonts/OFL.txt`.
 
 Jalur deteksi memakai MediaPipe Tasks dalam mode VIDEO dengan satu wajah. Versi yang diperiksa pada Windows x64 dan Python 3.13.7 ialah MediaPipe 0.10.32, OpenCV contrib 4.12.0.88, NumPy 2.2.6 dan ReportLab 4.4.10. Paket OpenCV contrib menyediakan modul `cv2`. [Face Landmarker untuk Python](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/python) · [MediaPipe](https://pypi.org/project/mediapipe/0.10.32/) · [OpenCV](https://pypi.org/project/opencv-contrib-python/4.12.0.88/) · [NumPy](https://pypi.org/project/numpy/2.2.6/) · [ReportLab](https://pypi.org/project/reportlab/4.4.10/)
 
-## Struktur program
+## Struktur program untuk presentasi
+
+Untuk menjelaskan alur, mulai dari `app.py`, lanjut ke kamera dan keputusan deteksi, lalu ke penyimpanan dan hasil. Buka modul ESP32 jika ingin mendemokan alarm serial.
 
 | File | Tanggung jawab |
 |---|---|
@@ -40,13 +44,16 @@ Jalur deteksi memakai MediaPipe Tasks dalam mode VIDEO dengan satu wajah. Versi 
 | `core/detector.py` | Membaca webcam, mengambil landmark MediaPipe, dan menghitung EAR/MAR. |
 | `core/tracking.py` | Menentukan status dari ambang dan durasi serta mengelola episode. |
 | `core/config.py` | Menyimpan nilai ambang dan membaca preferensi alarm. |
-| `core/store.py` | Menyimpan sesi dan kejadian ke SQLite. |
+| `core/database.py` | Menyimpan sesi dan kejadian ke SQLite. |
 | `core/reports.py` | Memfilter kejadian dan mengelompokkan data per interval WIB. |
-| `core/pdf.py` dan `core/ai.py` | Membuat PDF dan meminta ringkasan Gemini dari agregat laporan. |
+| `core/report_pdf.py` | Menyusun grafik dan tabel laporan PDF. |
+| `core/gemini.py` dan `core/analysis_jobs.py` | Meminta ringkasan Gemini dan mengelola permintaan di latar belakang. |
 | `templates/` dan `static/` | Menampilkan video, status, pengaturan, grafik, dan tabel di browser. |
-| `demo.py` dan `tests/` | Menyiapkan data sintetis untuk demo dan memverifikasi perilaku aplikasi. |
+| `esp32_alarm/serial_bridge.py` → `esp32_alarm/src/main.cpp` | Meneruskan status Flask ke firmware yang menggerakkan buzzer dan LED. |
 
-Ikuti [panduan presentasi](docs/presentasi.md) untuk rumus, alur program, prosedur uji ambang, dan urutan demo. Untuk menampilkan grafik dan PDF dengan riwayat sintetis, jalankan:
+`demo.py` membuka riwayat sintetis untuk latihan. `docs/` menyimpan [panduan presentasi](docs/presentasi.md) dan [contoh laporan PDF](docs/contoh-laporan-sintetis.pdf). `tests/` berisi verifikasi aplikasi, browser, dan bridge ESP32. Folder data lokal dan hasil build dibuat atau diisi saat setup.
+
+Untuk menampilkan grafik dan PDF dengan riwayat sintetis, jalankan:
 
 ```powershell
 .\.venv\Scripts\python.exe demo.py
@@ -93,6 +100,23 @@ notepad .env
 Isi `GEMINI_API_KEY` dan, bila perlu, `GEMINI_MODEL`, lalu mulai ulang server. Analisis dan chat mengirim agregat periode yang diterapkan beserta pertanyaan pengguna. Kunci dibaca di backend. Ringkasan berbasis data tetap ditampilkan saat Gemini belum tersedia.
 
 Chat dan hasil analisis terakhir disimpan di browser yang dipakai. Permintaan yang sedang berjalan diteruskan oleh server saat pindah halaman. Buka lagi **Analisis AI** untuk melihat status atau hasilnya. Ringkasan AI menampilkan periode yang dipakai saat diminta. Tombol **Hapus chat** mengosongkan percakapan lokal. Hasil yang belum diambil tersedia selama server aktif, hingga satu jam setelah selesai.
+
+## Alarm ESP32 di Wokwi
+
+Folder [esp32_alarm](esp32_alarm/) berisi firmware dan rangkaian simulasi. Melek id tetap menjalankan deteksi di laptop. Bridge membaca `/api/status` dan mengirim perintah teks ke ESP32 melalui serial virtual pada port lokal 4000. Yang dikirim hanya status alarm.
+
+1. Buka folder `esp32_alarm` sebagai folder terpisah di VS Code. Pasang **PlatformIO IDE** (`platformio.platformio-ide`) dan **Wokwi Simulator** (`wokwi.wokwi-vscode`). Tekan tombol **Build** PlatformIO, atau jalankan `pio run` di terminal PlatformIO. [Panduan build Wokwi](https://docs.wokwi.com/vscode/platformio)
+2. Tekan `F1`, lalu pilih **Wokwi: Start Simulator**. Jika diminta aktivasi, pilih **Wokwi: Request a new License** dan ikuti langkah di browser. Biarkan tab simulator terlihat supaya serial virtual tetap berjalan. [Aktivasi Wokwi](https://docs.wokwi.com/vscode/getting-started) · [Serial virtual](https://docs.wokwi.com/vscode/project-config#serial-port-forwarding)
+3. Di terminal folder utama `melek-id`, pasang dependensi bridge sekali, lalu jalankan bridge. Server Flask perlu berjalan untuk memakai status kamera.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r esp32_alarm/requirements.txt
+.\.venv\Scripts\python.exe esp32_alarm/serial_bridge.py
+```
+
+Saat status menjadi **Indikasi kantuk** dan alarm aktif dengan volume di atas nol, ESP32 membunyikan piezo di GPIO25 dan menyalakan LED di GPIO26 melalui resistor 220 Ω. Nada firmware 1.600 Hz. LED mengikuti interval bunyi. Saat kamera kembali normal, alarm dimatikan, atau koneksi ke Flask gagal, buzzer berhenti. Jika bridge berhenti mengirim, ESP32 mematikan buzzer sendiri setelah dua detik tanpa perintah.
+
+Untuk demo tanpa webcam, jalankan `.\.venv\Scripts\python.exe esp32_alarm/serial_bridge.py --demo`. Simulator bergantian menerima `IDLE`, `ALARM`, dan `OFFLINE`. Hentikan bridge dengan `Ctrl+C` saat berbunyi untuk memperlihatkan batas waktu firmware. Simulasi ini menguji logika alarm dan komunikasi serial.
 
 ## Verifikasi
 

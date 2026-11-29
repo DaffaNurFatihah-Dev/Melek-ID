@@ -11,6 +11,26 @@ function clock(seconds) {
   return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v => String(v).padStart(2,'0')).join(':');
 }
 let feed = null, busy = false;
+const cameraFrame = $('#camera-frame');
+const fullscreenButton = $('#camera-fullscreen');
+let fullscreenError = '';
+
+fullscreenButton?.addEventListener('click', async () => {
+  fullscreenError = '';
+  try {
+    if (document.fullscreenElement === cameraFrame) await document.exitFullscreen();
+    else await cameraFrame.requestFullscreen();
+  } catch {
+    fullscreenError = 'Mode layar penuh tidak tersedia di browser ini.';
+  }
+});
+if (fullscreenButton) {
+  document.addEventListener('fullscreenchange', () => {
+    fullscreenButton.textContent = document.fullscreenElement === cameraFrame
+      ? 'Keluar dari layar penuh' : 'Layar penuh';
+  });
+}
+
 window.onMonitorStatus = s => {
   currentStatus = s;
   $('#status').textContent = s ? labels[s.status] : 'Koneksi terputus';
@@ -23,17 +43,23 @@ window.onMonitorStatus = s => {
   $('#elapsed').textContent = s?.session ? clock(s.durasi) : '—';
   $('#ear').textContent = number(s?.ear,3);
   $('#mar').textContent = number(s?.mar,3);
-  $('#camera-error').textContent = s ? s.error : 'Status kamera belum dapat diperbarui.';
+  $('#camera-error').textContent = s ? s.error || fullscreenError : 'Status kamera belum dapat diperbarui.';
   $('#toggle').textContent = s?.running ? 'Berhenti pantau' : 'Mulai pantau';
   $('#toggle').disabled = busy || !s;
   const session = s?.session || null;
   if (session !== feed) {
     feed = session;
     $('#video').hidden = !session;
+    if (fullscreenButton) fullscreenButton.hidden = !session || !document.fullscreenEnabled;
     if (session) $('#video').src = '/video_feed?t='+Date.now();
-    else $('#video').removeAttribute('src');
+    else {
+      $('#video').removeAttribute('src');
+      fullscreenError = '';
+      if (cameraFrame && document.fullscreenElement === cameraFrame) document.exitFullscreen().catch(() => {});
+    }
   }
-  $('#placeholder').textContent = session ? '' : s?.running ? labels[s.status] : 'Kamera belum aktif';
+  $('#placeholder').hidden = Boolean(session);
+  if (!session) $('#placeholder').textContent = s?.running ? labels[s.status] : 'Kamera belum aktif';
 };
 window.onAlarmAudioBlocked = blocked => { $('#alarm-note').hidden = !blocked; };
 $('#toggle').onclick = async () => {

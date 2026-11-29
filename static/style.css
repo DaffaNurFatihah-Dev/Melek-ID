@@ -271,15 +271,28 @@ input[type=checkbox] { width: 1.2rem; height: 1.2rem; }
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 16/9;
-  padding: 1rem;
+  aspect-ratio: 16 / 9;
   border-radius: .9rem;
   background: radial-gradient(ellipse at 50% 30%, #263e3b, #142727 73%);
   color: #e2e8ef;
   font-weight: 650;
   text-align: center;
 }
+.frame #placeholder { padding: 1rem; }
 .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+#camera-fullscreen {
+  position: absolute;
+  right: .65rem;
+  bottom: .65rem;
+  min-height: 2.75rem;
+  padding: .4rem .75rem;
+  border-color: rgb(238 250 244 / 41%);
+  background: rgb(12 32 27 / 84%);
+  color: white;
+  font-size: .875rem;
+  backdrop-filter: blur(6px);
+}
+.frame:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: #102020; }
 .live { display: flex; flex-direction: column; justify-content: center; }
 .live h2 { margin-bottom: .3rem; font-size: 1.0625rem; color: var(--muted); letter-spacing: 0; }
 .status { font-weight: 800; font-size: clamp(1.65rem, 2.15vw, 2.3rem); letter-spacing: -.045em; line-height: 1.25; }

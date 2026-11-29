@@ -8,7 +8,11 @@
 <div class="stack">
   <div class="video-grid">
     <section class="card video-card">
-      <div class="frame"><span id="placeholder">Kamera belum aktif</span><img id="video" hidden alt="Tampilan langsung webcam"></div>
+      <div class="frame" id="camera-frame">
+        <span id="placeholder">Kamera belum aktif</span>
+        <img id="video" hidden alt="Tampilan langsung webcam">
+        <button type="button" id="camera-fullscreen" hidden>Layar penuh</button>
+      </div>
       <p class="error" id="camera-error" role="alert"></p>
     </section>
     <section class="card live">

@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from app import create_app
-from core.store import WIB
+from core.database import WIB
 from core.tracking import Tracking
 
 

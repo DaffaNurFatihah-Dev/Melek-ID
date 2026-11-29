@@ -13,7 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 from werkzeug.serving import make_server
 
 from app import create_app
-from core.store import WIB, stamp
+from core.database import WIB, stamp
 
 
 def check_layout(page):
@@ -49,21 +49,28 @@ def check_sidebar(page, url, mobile):
 
 
 def check_camera_preview(page, url):
-    status = {"running": True, "status": "NORMAL", "session": 1, "durasi": 2,
+    status = {"running": False, "status": "NONAKTIF", "session": None, "durasi": 2,
               "ear": .28, "mar": .21, "error": "", "alarm": {"alarm_enabled": False}}
     frame = BytesIO()
     Image.new("RGB", (640, 480), "#3c7566").save(frame, format="PNG")
     page.route("**/api/status", lambda route: route.fulfill(json=status))
     page.route("**/video_feed?*", lambda route: route.fulfill(content_type="image/png", body=frame.getvalue()))
     page.goto(url)
-    page.wait_for_function("document.querySelector('#video').naturalWidth === 640")
     for size in ({"width": 1366, "height": 768}, {"width": 390, "height": 844}):
         page.set_viewport_size(size)
+        status.update(running=False, status="NONAKTIF", session=None)
+        expect(page.locator("#video")).to_be_hidden()
+        idle = page.locator("#camera-frame").bounding_box()
+        status.update(running=True, status="NORMAL", session=1)
+        expect(page.locator("#video")).to_be_visible()
+        page.wait_for_function("document.querySelector('#video').naturalWidth === 640")
         video = page.locator("#video").bounding_box()
         stage = page.locator("#camera-frame").bounding_box()
-        assert abs(video["width"] / video["height"] - 4 / 3) < .01, video
+        assert abs(stage["width"] / stage["height"] - 16 / 9) < .01, stage
+        assert abs(stage["height"] - idle["height"]) < 1
         assert abs(video["width"] - stage["width"]) < 1
         assert abs(video["height"] - stage["height"]) < 1
+        assert page.locator("#video").evaluate("element => getComputedStyle(element).objectFit") == "contain"
         check_layout(page)
 
     if page.evaluate("document.fullscreenEnabled"):
@@ -84,7 +91,7 @@ def check_ai_navigation(page, url):
             return {"ok": False, "text": "Tes menunggu terlalu lama"}
         return {"ok": True, "text": "Balasan sintetis untuk " + messages[-1]["text"]}
 
-    with patch("core.ai.ask", side_effect=answer):
+    with patch("core.gemini.ask", side_effect=answer):
         try:
             page.goto(url + "/analisis?period=7d")
             expect(page.locator("select[name=period]")).to_have_count(0)
@@ -342,7 +349,7 @@ def check(port, screenshots, store, session, start, browser_channel):
         print("Alarm file kustom berhenti setelah kondisi selesai dan saat server tidak terjangkau.")
         print("Mulai pantau dan ganti nada alarm bekerja tanpa tombol suara tambahan.")
         print("Dialog hapus riwayat diuji untuk batal, kegagalan, dan penghapusan data sintetis.")
-        print("Frame webcam 4:3 memenuhi area kamera di desktop dan HP. Mode layar penuh diuji.")
+        print("Panel webcam tetap 16:9 sebelum dan sesudah gambar 4:3 masuk. Mode layar penuh diuji.")
 
 
 if __name__ == "__main__":

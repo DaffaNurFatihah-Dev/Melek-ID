@@ -1,4 +1,4 @@
-"""Gemini hanya menerima agregat periode dan percakapan dari halaman Analisis AI."""
+"""Kirim agregat periode dan teks percakapan ke Gemini."""
 import json
 import os
 
