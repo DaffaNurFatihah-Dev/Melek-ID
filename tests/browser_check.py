@@ -3,10 +3,12 @@ import argparse
 import logging
 import tempfile
 from datetime import datetime
+from io import BytesIO
 from pathlib import Path
 from threading import Event, Thread
 from unittest.mock import patch
 
+from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 from werkzeug.serving import make_server
 
@@ -44,6 +46,32 @@ def check_sidebar(page, url, mobile):
     toggle.click()
     page.goto(url)
     expect(page.get_by_role("button", name="Ciutkan sidebar")).to_be_visible()
+
+
+def check_camera_preview(page, url):
+    status = {"running": True, "status": "NORMAL", "session": 1, "durasi": 2,
+              "ear": .28, "mar": .21, "error": "", "alarm": {"alarm_enabled": False}}
+    frame = BytesIO()
+    Image.new("RGB", (640, 480), "#3c7566").save(frame, format="PNG")
+    page.route("**/api/status", lambda route: route.fulfill(json=status))
+    page.route("**/video_feed?*", lambda route: route.fulfill(content_type="image/png", body=frame.getvalue()))
+    page.goto(url)
+    page.wait_for_function("document.querySelector('#video').naturalWidth === 640")
+    for size in ({"width": 1366, "height": 768}, {"width": 390, "height": 844}):
+        page.set_viewport_size(size)
+        video = page.locator("#video").bounding_box()
+        stage = page.locator("#camera-frame").bounding_box()
+        assert abs(video["width"] / video["height"] - 4 / 3) < .01, video
+        assert abs(video["width"] - stage["width"]) < 1
+        assert abs(video["height"] - stage["height"]) < 1
+        check_layout(page)
+
+    if page.evaluate("document.fullscreenEnabled"):
+        page.get_by_role("button", name="Layar penuh", exact=True).click()
+        page.wait_for_function("document.fullscreenElement?.id === 'camera-frame'")
+        assert page.locator("#video").evaluate("element => getComputedStyle(element).objectFit") == "contain"
+        page.get_by_role("button", name="Keluar dari layar penuh").click()
+        page.wait_for_function("document.fullscreenElement === null")
 
 
 def check_ai_navigation(page, url):
@@ -306,11 +334,15 @@ def check(port, screenshots, store, session, start, browser_channel):
         page = browser.new_page()
         check_delete_dialog(page, url, store)
         page.close()
+        page = browser.new_page()
+        check_camera_preview(page, url)
+        page.close()
         browser.close()
         assert not errors, errors
         print("Alarm file kustom berhenti setelah kondisi selesai dan saat server tidak terjangkau.")
         print("Mulai pantau dan ganti nada alarm bekerja tanpa tombol suara tambahan.")
         print("Dialog hapus riwayat diuji untuk batal, kegagalan, dan penghapusan data sintetis.")
+        print("Frame webcam 4:3 memenuhi area kamera di desktop dan HP. Mode layar penuh diuji.")
 
 
 if __name__ == "__main__":
