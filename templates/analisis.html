@@ -2,11 +2,14 @@
 {% block title %}Analisis AI{% endblock %}{% block content %}
 <header class="top"><h1>Analisis AI</h1></header>
 <div class="stack"><section class="card"><h2>Ringkasan periode</h2>
-<form class="filters">{{ fields(f) }}<button>Terapkan filter</button></form>
-{% if r %}<p class="scope">{{ r.label }} · {{ kinds.get(r.tipe,'Semua jenis kejadian') }}</p><p class="result">{{ r.insight }}</p><button class="lime" id="insight">Buat analisis Gemini</button><p class="answer feedback" id="answer" role="status"></p>
-{% else %}<p class="error">{{ error }}</p>{% endif %}</section>
-<section class="card"><h2>Tanya Melek AI</h2>
-<div id="chat" class="chat" aria-live="polite"></div>
+<form class="filters">{{ fields(f, custom_only=true) }}<button>Terapkan filter</button></form>
+{% if r %}{% set scope = r.label ~ ' · ' ~ kinds.get(r.tipe, 'Semua jenis kejadian') %}
+<p class="scope">{{ scope }}</p><p class="result">{{ r.insight }}</p><button class="lime" id="insight" data-scope="{{ scope }}" data-filters="{{ f|urlencode }}">Buat analisis Gemini</button>
+{% else %}<p class="error">{{ error }}</p>{% endif %}
+<p class="scope saved-scope" id="answer-scope"></p><p class="answer feedback" id="answer" role="status"></p></section>
+<section class="card"><div class="section-heading"><h2>Tanya Melek AI</h2><button type="button" class="clear-chat" id="clear-chat" hidden>Hapus chat</button></div>
+<div id="chat" class="chat" role="log" aria-label="Riwayat chat AI"></div>
+<p class="chat-progress" id="chat-progress" role="status" hidden>Menunggu jawaban…</p>
 <div class="actions chips" id="chips">{% for prompt in ['Kapan indikasi kantuk paling sering tercatat?', 'Bagaimana tren pada periode ini?'] %}<button {% if not r %}disabled{% endif %}>{{ prompt }}</button>{% endfor %}</div>
 <form id="chat-form" class="chat-form"><input id="msg" aria-label="Pertanyaan untuk Gemini" placeholder="Tulis pertanyaan…" required><button class="dark" {% if not r %}disabled{% endif %}>Kirim</button></form>
 </section></div>{% endblock %}{% block scripts %}<script src="/static/js/analysis.js"></script>{% endblock %}

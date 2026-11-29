@@ -1,7 +1,8 @@
 """Jalur HTTP dan perakitan layanan Melek id. Jalankan dengan python app.py."""
 import atexit
 import os
-from datetime import datetime
+import re
+from datetime import datetime, timedelta
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -9,6 +10,7 @@ from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, render_template, request, send_file, send_from_directory
 
 from core import ai, config, pdf, reports
+from core.ai_jobs import AIJobs
 from core.detector import Detector
 from core.store import Store, WIB
 
@@ -22,6 +24,7 @@ def create_app(data_dir=None, upload_dir=None):
     settings_path = data / "settings.json"
     cfg = config.load(settings_path)
     detector = Detector(cfg, store)
+    ai_jobs = AIJobs()
     atexit.register(detector.stop)
     uploads = Path(upload_dir or config.ROOT / "static" / "uploads")
     app.extensions.update(melek_store=store, melek_detector=detector)
@@ -65,6 +68,10 @@ def create_app(data_dir=None, upload_dir=None):
     @app.get("/analisis")
     def analisis():
         f = report_filters()
+        end = datetime.now(WIB).replace(second=0, microsecond=0, tzinfo=None) + timedelta(minutes=1)
+        f["period"] = "custom"
+        f["start"] = f["start"] or (end - timedelta(days=1)).isoformat(timespec="minutes")
+        f["end"] = f["end"] or end.isoformat(timespec="minutes")
         try:
             result, error = build_report(f), ""
         except reports.FilterError as exc:
@@ -191,9 +198,22 @@ def create_app(data_dir=None, upload_dir=None):
         return send_from_directory(uploads, name, max_age=0)
 
     # Ringkasan dan percakapan Gemini
+    def answer_ai(messages, payload):
+        job_id = payload.get("job_id") if isinstance(payload, dict) else None
+        if job_id is None:
+            return jsonify(ai.ask(messages, build_report(report_filters())))
+        if not isinstance(job_id, str) or not re.fullmatch(r"[0-9a-f]{32}", job_id):
+            return jsonify(error="ID permintaan AI tidak valid."), 400
+        existing = ai_jobs.get(job_id)
+        if existing is not None:
+            return jsonify(existing)
+        if not ai_jobs.start(job_id, messages, build_report(report_filters())):
+            return jsonify(error="Analisis AI sedang sibuk. Coba lagi sebentar."), 429
+        return jsonify(pending=True), 202
+
     @app.post("/api/ai/insight")
     def ai_insight():
-        return jsonify(ai.ask([{"role": "user", "text": ai.INSIGHT_PROMPT}], build_report(report_filters())))
+        return answer_ai([{"role": "user", "text": ai.INSIGHT_PROMPT}], request.get_json(silent=True))
 
     @app.post("/api/ai/chat")
     def ai_chat():
@@ -203,7 +223,14 @@ def create_app(data_dir=None, upload_dir=None):
                 isinstance(m, dict) and m.get("role") in ("user", "model")
                 and isinstance(m.get("text"), str) and m["text"].strip() for m in messages):
             return jsonify(error="Tulis pertanyaan terlebih dahulu."), 400
-        return jsonify(ai.ask(messages, build_report(report_filters())))
+        return answer_ai(messages, payload)
+
+    @app.get("/api/ai/jobs/<job_id>")
+    def ai_job(job_id):
+        result = ai_jobs.get(job_id)
+        if result is None:
+            return jsonify(error="Permintaan AI sudah tidak tersedia. Kirim ulang untuk mencoba lagi."), 404
+        return jsonify(result)
 
     @app.context_processor
     def defaults():

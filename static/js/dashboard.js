@@ -26,7 +26,6 @@ window.onMonitorStatus = s => {
   $('#camera-error').textContent = s ? s.error : 'Status kamera belum dapat diperbarui.';
   $('#toggle').textContent = s?.running ? 'Berhenti pantau' : 'Mulai pantau';
   $('#toggle').disabled = busy || !s;
-  $('#enable-audio').hidden = !(s?.running && s.alarm.alarm_enabled && audioContext?.state !== 'running');
   const session = s?.session || null;
   if (session !== feed) {
     feed = session;
@@ -36,7 +35,7 @@ window.onMonitorStatus = s => {
   }
   $('#placeholder').textContent = session ? '' : s?.running ? labels[s.status] : 'Kamera belum aktif';
 };
-$('#enable-audio').onclick = unlockAudio;
+window.onAlarmAudioBlocked = blocked => { $('#alarm-note').hidden = !blocked; };
 $('#toggle').onclick = async () => {
   const stopping = currentStatus?.running;
   busy = true; $('#toggle').disabled = true;

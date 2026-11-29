@@ -1,5 +1,25 @@
 const $ = sel => document.querySelector(sel);
 
+const navToggle = $('#nav-toggle');
+function setNavigation(compact) {
+  document.documentElement.dataset.navCompact = compact;
+  const label = compact ? 'Lebarkan sidebar' : 'Ciutkan sidebar';
+  navToggle.setAttribute('aria-expanded', !compact);
+  navToggle.setAttribute('aria-label', label);
+  navToggle.title = label;
+  navToggle.querySelector('.nav-label').textContent = label;
+}
+navToggle.hidden = false;
+setNavigation(document.documentElement.dataset.navCompact === 'true');
+navToggle.addEventListener('click', () => {
+  const compact = navToggle.getAttribute('aria-expanded') === 'true';
+  setNavigation(compact);
+  try { localStorage.setItem('melek.nav.compact', compact); } catch {}
+});
+window.addEventListener('storage', event => {
+  if (event.key === 'melek.nav.compact') setNavigation(event.newValue === 'true');
+});
+
 async function api(url, method = 'GET', body, timeout = 8000) {
   const response = await fetch(url, {
     method, cache: 'no-store', signal: AbortSignal.timeout(timeout),
@@ -7,7 +27,11 @@ async function api(url, method = 'GET', body, timeout = 8000) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Permintaan gagal. Coba lagi.');
+  if (!response.ok) {
+    const error = new Error(data.error || 'Permintaan gagal. Coba lagi.');
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 
@@ -47,15 +71,33 @@ document.addEventListener('click', e => {
 
 // Ulangi suara hanya setelah respons status baru. Putusnya koneksi juga memutus audio yang sedang diputar.
 let audioContext, playing, lastSound = -Infinity, alarmSignature = '', pausedAlarm = false;
-let currentStatus = null, watchdog;
+let currentStatus = null, watchdog, audioBlocked = false;
+function setAudioBlocked(blocked) {
+  if (audioBlocked === blocked) return;
+  audioBlocked = blocked;
+  window.onAlarmAudioBlocked?.(blocked);
+}
 function unlockAudio() {
   try {
     audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    if (audioContext.state === 'suspended') audioContext.resume().then(() => {
+      if (audioBlocked && currentStatus?.running) {
+        setAudioBlocked(false);
+        alarmSignature = '';
+      }
+    }).catch(() => {});
   } catch { /* Browser tanpa Web Audio masih dapat memakai file audio. */ }
 }
-document.addEventListener('pointerdown', unlockAudio, {once:true});
-document.addEventListener('keydown', unlockAudio, {once:true});
+function prepareAlarmAudio() {
+  unlockAudio();
+  if (audioBlocked && currentStatus) {
+    alarmSignature = '';
+    updateAlarm(currentStatus);
+  }
+}
+document.addEventListener('pointerdown', unlockAudio, {capture:true});
+document.addEventListener('click', prepareAlarmAudio, {capture:true});
+document.addEventListener('keydown', prepareAlarmAudio, {capture:true});
 function silence(includePreview = true) {
   if (playing && (includePreview || !playing.preview)) {
     playing.stop();
@@ -76,11 +118,20 @@ function playAlarm(a, preview = false) {
     stop = () => { el.pause(); el.currentTime = 0; };
     playing = {stop, preview};
     el.onended = done;
-    el.play().catch(done);
+    el.play().then(() => {
+      if (playing?.stop === stop) setAudioBlocked(false);
+    }).catch(error => {
+      if (playing?.stop === stop && error.name === 'NotAllowedError') setAudioBlocked(true);
+      done();
+    });
     return;
   }
   const ctx = audioContext;
-  if (!ctx || ctx.state !== 'running') return;
+  if (!ctx || ctx.state !== 'running') {
+    if (!preview) setAudioBlocked(true);
+    return;
+  }
+  setAudioBlocked(false);
   const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime;
   const f = a.alarm_freq, v = Math.max(.0001, a.alarm_volume / 330);
   let length = .5;
@@ -109,8 +160,27 @@ function playAlarm(a, preview = false) {
 
 function disconnected() {
   silence();
+  setAudioBlocked(false);
   currentStatus = null;
   window.onMonitorStatus?.(null);
+}
+function updateAlarm(s) {
+  const alarm = s.alarm;
+  if (s.running && alarm.alarm_enabled && !pausedAlarm) {
+    if (!audioContext) unlockAudio();
+    if (s.status === 'NGANTUK') {
+      const signature = JSON.stringify(alarm);
+      const next = performance.now();
+      if (alarmSignature !== signature || (!playing && next - lastSound >= alarm.alarm_interval_ms)) {
+        playAlarm(alarm);
+        lastSound = next;
+        alarmSignature = signature;
+      }
+      return;
+    }
+  }
+  silence(false);
+  setAudioBlocked(false);
 }
 async function poll() {
   try {
@@ -118,14 +188,7 @@ async function poll() {
     currentStatus = s;
     clearTimeout(watchdog);
     watchdog = setTimeout(disconnected, 2600);
-    const a = s.alarm;
-    if (s.running && s.status === 'NGANTUK' && a.alarm_enabled && !pausedAlarm) {
-      const signature = JSON.stringify(a);
-      const next = performance.now();
-      if (alarmSignature !== signature || (!playing && next-lastSound >= a.alarm_interval_ms)) {
-        playAlarm(a); lastSound = next; alarmSignature = signature;
-      }
-    } else silence(false);
+    updateAlarm(s);
     window.onMonitorStatus?.(s);
   } catch { disconnected(); }
   setTimeout(poll, 450);

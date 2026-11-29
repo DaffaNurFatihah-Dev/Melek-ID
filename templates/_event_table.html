@@ -13,7 +13,7 @@
 {% if r.rows %}
 <div class="table-scroll" tabindex="0" aria-label="Daftar kejadian, terbaru dahulu">
   <table>
-    {% set order = ['tipe', 'ts', 'duration', 'value', 'session_id', 'detail'] %}
+    {% set order = ['tipe', 'ts', 'duration', 'value', 'detail'] %}
     <thead><tr>{% for key in order %}<th scope="col">{{ columns[key] }}{{ ' (WIB)' if key == 'ts' }}</th>{% endfor %}</tr></thead>
     <tbody>
       {% for row in r.rows %}

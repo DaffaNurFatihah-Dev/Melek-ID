@@ -1,10 +1,12 @@
-{% macro fields(f, show_kind=true) %}
+{% macro fields(f, custom_only=false) %}
 <div class="filter-fields">
+  {% if custom_only %}<input type="hidden" name="period" value="custom">{% else %}
   <label class="field">Periode<select name="period">{% for key,label in periods.items() %}<option value="{{ key }}" {% if f.period==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  {% endif %}
   {% for name,label,default in [('start','Mulai (WIB)',wib_day),('end','Selesai (WIB)',wib_now)] %}
   <label class="field date" {% if f.period!='custom' %}hidden{% endif %}>{{ label }}<input type="datetime-local" name="{{ name }}" value="{{ f[name] or default }}" {% if f.period!='custom' %}disabled{% else %}required{% endif %}></label>
   {% endfor %}
-  {% if show_kind %}<label class="field">Jenis kejadian<select name="tipe"><option value="">Semua</option>{% for key,label in kinds.items() %}<option value="{{ key }}" {% if f.tipe==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
+  <label class="field">Jenis kejadian<select name="tipe"><option value="">Semua</option>{% for key,label in kinds.items() %}<option value="{{ key }}" {% if f.tipe==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
   <label class="field">Interval<select name="interval">{% for key,label in intervals.items() %}<option value="{{ key }}" {% if f.interval==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
 </div>
 {% endmacro %}

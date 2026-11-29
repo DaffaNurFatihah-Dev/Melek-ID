@@ -3,17 +3,29 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %} · Melek id</title>
+  <script>
+    try { document.documentElement.dataset.navCompact = localStorage.getItem('melek.nav.compact') === 'true'; } catch {}
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <a class="skip" href="#utama">Ke konten utama</a>
-  <aside>
-    <a class="brand" href="/">Melek<span>id</span></a>
-    <nav aria-label="Navigasi utama">
+  {% set icons = url_for('static', filename='icons/navigation.svg') %}
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}" aria-label="Melek id" title="Melek id">
+      <span class="brand-mark"><svg class="nav-icon" aria-hidden="true"><use href="{{ icons }}#activity"/></svg></span>
+      <span class="brand-name">Melek<span>id</span></span>
+    </a>
+    <nav id="main-nav" aria-label="Navigasi utama">
       {% for ep,label in [('dashboard','Dashboard'),('analisis','Analisis AI'),('riwayat','Riwayat'),('pengaturan','Pengaturan')] %}
-      <a href="{{ url_for(ep) }}" {% if request.endpoint == ep %}aria-current="page"{% endif %}>{{ label }}</a>
+      <a href="{{ url_for(ep) }}" aria-label="{{ label }}" title="{{ label }}" {% if request.endpoint == ep %}aria-current="page"{% endif %}>
+        <svg class="nav-icon" aria-hidden="true"><use href="{{ icons }}#{{ ep }}"/></svg><span class="nav-label">{{ label }}</span>
+      </a>
       {% endfor %}
     </nav>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="main-nav" aria-expanded="true" hidden>
+      <svg class="nav-icon" aria-hidden="true"><use href="{{ icons }}#panel"/></svg><span class="nav-label">Ciutkan sidebar</span>
+    </button>
   </aside>
   <main id="utama">{% block content %}{% endblock %}</main>
   <script src="{{ url_for('static', filename='js/common.js') }}"></script>

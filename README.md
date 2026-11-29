@@ -10,7 +10,7 @@ Dari folder proyek, jika `.venv` dan `data/models/face_landmarker.task` sudah te
 .\.venv\Scripts\python.exe app.py
 ```
 
-Buka http://127.0.0.1:5000 dan klik **Mulai pantau**. Jalankan satu proses server untuk satu webcam dan satu database. Tombol **Berhenti pantau** mengakhiri sesi. Pindah halaman tetap memungkinkan pemantauan berjalan. Alarm memerlukan halaman yang terbuka dan izin audio browser.
+Buka http://127.0.0.1:5000 dan klik **Mulai pantau**. Jalankan satu proses server untuk satu webcam dan satu database. Tombol **Berhenti pantau** mengakhiri sesi. Pindah halaman tetap memungkinkan pemantauan berjalan. Klik **Mulai pantau** juga menyiapkan audio browser. Saat berpindah halaman, browser dapat meminta interaksi lagi sebelum mengizinkan suara.
 
 ### Pemasangan dari awal
 
@@ -81,7 +81,7 @@ Status mata menutup dan mulut membuka muncul sejak awal pengamatan. Saat durasi 
 
 ## Laporan dan Analisis AI
 
-Di **Riwayat**, terapkan filter lalu buka **Ekspor laporan**. Panel menyalin filter yang diterapkan dan dapat diubah secara terpisah. Pilih isi laporan dan kolom tabel, periksa jumlah hasil di pratinjau, lalu unduh PDF A4. Seluruh hasil yang cocok disertakan jika tabel dipilih, termasuk saat layar sedang membuka halaman berikutnya. Jika grafik melebihi 480 interval, perbesar interval atau persempit rentang waktu.
+Di **Riwayat**, terapkan filter lalu buka **Ekspor laporan**. Panel menyalin filter yang diterapkan dan dapat diubah secara terpisah. Pilih isi laporan dan kolom tabel, periksa jumlah hasil di pratinjau, lalu unduh PDF A4. Seluruh hasil yang cocok disertakan jika tabel dipilih, termasuk saat layar sedang membuka halaman berikutnya. Jika grafik melebihi 480 interval, perbesar interval atau persempit rentang waktu. Di **Analisis AI**, pilih tanggal dan jam mulai serta selesai dalam WIB. Rentang awal mencakup sekitar 24 jam terakhir.
 
 Untuk mengaktifkan Gemini, buat `.env` bila belum ada:
 
@@ -91,6 +91,8 @@ notepad .env
 ```
 
 Isi `GEMINI_API_KEY` dan, bila perlu, `GEMINI_MODEL`, lalu mulai ulang server. Analisis dan chat mengirim agregat periode yang diterapkan beserta pertanyaan pengguna. Kunci dibaca di backend. Ringkasan berbasis data tetap ditampilkan saat Gemini belum tersedia.
+
+Chat dan hasil analisis terakhir disimpan di browser yang dipakai. Permintaan yang sedang berjalan diteruskan oleh server saat pindah halaman. Buka lagi **Analisis AI** untuk melihat status atau hasilnya. Ringkasan AI menampilkan periode yang dipakai saat diminta. Tombol **Hapus chat** mengosongkan percakapan lokal. Hasil yang belum diambil tersedia selama server aktif, hingga satu jam setelah selesai.
 
 ## Verifikasi
 

@@ -19,8 +19,28 @@ detail.addEventListener('toggle', preview);
 reportForm.addEventListener('input', () => { ++sequence; $('#download').disabled = true; });
 reportForm.addEventListener('change', preview);
 reportForm.addEventListener('submit', e => { if ($('#download').disabled) e.preventDefault(); });
-$('#clear').onclick = async () => {
-  if (!confirm('Hapus seluruh kejadian dari semua periode? Riwayat sesi kamera tetap tersedia.')) return;
-  try { await api('/api/events','DELETE'); location.reload(); }
-  catch (err) { alert(err.message); }
-};
+const clearDialog = $('#clear-dialog');
+const confirmClear = $('#confirm-clear'), cancelClear = $('#cancel-clear');
+$('#clear').addEventListener('click', () => {
+  $('#clear-error').textContent = '';
+  clearDialog.showModal();
+});
+cancelClear.addEventListener('click', () => clearDialog.close());
+clearDialog.addEventListener('cancel', event => {
+  if (confirmClear.disabled) event.preventDefault();
+});
+$('#clear-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (confirmClear.disabled) return;
+  confirmClear.disabled = cancelClear.disabled = true;
+  confirmClear.textContent = 'Menghapus…';
+  $('#clear-error').textContent = '';
+  try {
+    await api('/api/events', 'DELETE');
+    location.reload();
+  } catch (error) {
+    $('#clear-error').textContent = error.message;
+    confirmClear.disabled = cancelClear.disabled = false;
+    confirmClear.textContent = 'Hapus kejadian';
+  }
+});

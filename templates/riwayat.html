@@ -1,13 +1,24 @@
 {% extends "base.html" %}{% from "_filters.html" import fields with context %}
 {% block title %}Riwayat{% endblock %}
 {% block content %}
-<header class="top"><h1>Riwayat</h1><button id="clear">Hapus semua kejadian</button></header>
+<header class="top"><h1>Riwayat</h1><button class="danger-quiet" id="clear" aria-haspopup="dialog">Hapus semua kejadian</button></header>
+<dialog class="confirm-dialog" id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-description">
+  <form id="clear-form">
+    <h2 id="clear-title">Hapus semua kejadian?</h2>
+    <p id="clear-description">Semua catatan indikasi kantuk dan menguap akan dihapus dari seluruh periode. Durasi pemantauan tetap tersimpan. Penghapusan ini tidak bisa dibatalkan.</p>
+    <p class="error" id="clear-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" id="cancel-clear" autofocus>Batal</button>
+      <button type="submit" class="danger" id="confirm-clear">Hapus kejadian</button>
+    </div>
+  </form>
+</dialog>
 <div class="stack">
   {% include "_monitoring.html" %}
   <details class="card export" id="export"><summary>Ekspor laporan</summary>
     <form action="/laporan.pdf" id="export-form">{{ fields(f) }}
       <fieldset><legend>Isi PDF</legend><div class="checks">{% for k,label in sections.items() %}<label><input type="checkbox" name="section" value="{{ k }}" checked>{{ label }}</label>{% endfor %}</div></fieldset>
-      <fieldset id="pdf-columns"><legend>Kolom tabel</legend><div class="checks">{% for k,label in columns.items() %}<label><input type="checkbox" name="column" value="{{ k }}" checked>{{ label }}</label>{% endfor %}</div></fieldset>
+      <fieldset id="pdf-columns"><legend>Kolom tabel</legend><div class="checks">{% for k,label in columns.items() if k != 'session_id' %}<label><input type="checkbox" name="column" value="{{ k }}" checked>{{ label }}</label>{% endfor %}</div></fieldset>
       <p class="preview" id="preview" role="status">Memuat pratinjau…</p><button class="dark" id="download" disabled>Unduh PDF</button>
     </form>
   </details>
