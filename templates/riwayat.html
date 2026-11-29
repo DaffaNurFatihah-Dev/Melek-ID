@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_filters.html" import fields with context %}
+{% block title %}Riwayat{% endblock %}
+{% block content %}
+<header class="top"><h1>Riwayat</h1><button id="clear">Hapus semua kejadian</button></header>
+<div class="stack">
+  {% include "_monitoring.html" %}
+  <details class="card export" id="export"><summary>Ekspor laporan</summary>
+    <form action="/laporan.pdf" id="export-form">{{ fields(f) }}
+      <fieldset><legend>Isi PDF</legend><div class="checks">{% for k,label in sections.items() %}<label><input type="checkbox" name="section" value="{{ k }}" checked>{{ label }}</label>{% endfor %}</div></fieldset>
+      <fieldset id="pdf-columns"><legend>Kolom tabel</legend><div class="checks">{% for k,label in columns.items() %}<label><input type="checkbox" name="column" value="{{ k }}" checked>{{ label }}</label>{% endfor %}</div></fieldset>
+      <p class="preview" id="preview" role="status">Memuat pratinjau…</p><button class="dark" id="download" disabled>Unduh PDF</button>
+    </form>
+  </details>
+</div>
+{% endblock %}{% block scripts %}<script src="/static/js/trend.js"></script><script src="/static/js/history.js"></script>{% endblock %}
+<!--  -->

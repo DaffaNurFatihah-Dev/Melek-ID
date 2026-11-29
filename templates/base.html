@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Melek id</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#utama">Ke konten utama</a>
+  <aside>
+    <a class="brand" href="/">Melek<span>id</span></a>
+    <nav aria-label="Navigasi utama">
+      {% for ep,label in [('dashboard','Dashboard'),('analisis','Analisis AI'),('riwayat','Riwayat'),('pengaturan','Pengaturan')] %}
+      <a href="{{ url_for(ep) }}" {% if request.endpoint == ep %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <main id="utama">{% block content %}{% endblock %}</main>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

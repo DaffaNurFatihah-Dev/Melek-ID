@@ -1,0 +1,50 @@
+{% if r %}
+<div class="table-tools" data-total="{{ r.total }}" data-size="{{ r.size }}"
+     data-start="{{ r.start if r.total else '' }}" {% if not r.total %}hidden{% endif %}>
+  <p class="row-count">Menampilkan <strong>{{ r.first }}–{{ r.last }}</strong> dari <strong>{{ r.total }}</strong> kejadian</p>
+  <form class="page-size" action="{{ url_for(view) }}#kejadian">
+    {% for key,value in f.items() if value %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <label>Baris per halaman
+      <select name="size">{% for n in sizes %}<option {% if n==r.size %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+    </label>
+    <noscript><button>Terapkan</button></noscript>
+  </form>
+</div>
+{% if r.rows %}
+<div class="table-scroll" tabindex="0" aria-label="Daftar kejadian, terbaru dahulu">
+  <table>
+    {% set order = ['tipe', 'ts', 'duration', 'value', 'session_id', 'detail'] %}
+    <thead><tr>{% for key in order %}<th scope="col">{{ columns[key] }}{{ ' (WIB)' if key == 'ts' }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in r.rows %}
+        <tr>
+          {% for key in order %}
+          <td data-col="{{ key }}">
+            {% if key == 'ts' and row.ts and row.ts|length >= 19 %}
+              <time datetime="{{ row.ts[:10] }}T{{ row.ts[11:19] }}+07:00">
+                <strong>{{ row.ts[11:19] }}</strong> <span>{{ row.ts[8:10] }}/{{ row.ts[5:7] }}/{{ row.ts[:4] }}</span>
+              </time>
+            {% else %}{{ cell(row,key) }}{% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="scroll-hint" id="scroll-hint" hidden>Geser untuk kolom lainnya →</p>
+{% else %}
+<p class="empty-table">Belum ada kejadian yang cocok.</p>
+{% endif %}
+{% if r.pages > 1 %}
+<div class="pager" aria-label="Halaman daftar kejadian">
+  <span>Halaman <strong>{{ r.page }}</strong> / {{ r.pages }}</span>
+  <div class="actions">
+    {% if r.page>1 %}<a class="btn" rel="prev" href="{{ url_for(view,page=r.page-1,size=r.size,_anchor='kejadian',**f) }}">Sebelumnya</a>{% endif %}
+    {% if r.page<r.pages %}<a class="btn" rel="next" href="{{ url_for(view,page=r.page+1,size=r.size,_anchor='kejadian',**f) }}">Berikutnya</a>{% endif %}
+  </div>
+</div>
+{% endif %}
+{% else %}
+<p class="empty-table">Periksa filter untuk menampilkan kejadian.</p>
+{% endif %}

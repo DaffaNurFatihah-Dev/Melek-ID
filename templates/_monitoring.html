@@ -1,0 +1,25 @@
+{% from "_filters.html" import fields with context %}
+<section class="card trend-card" aria-labelledby="trend-heading" data-monitor-view="{{ view }}">
+  <div class="section-heading">
+    <h2 id="trend-heading">Tren kejadian</h2>
+    <span id="live-state" class="live-state" role="status">Menghubungkan…</span>
+  </div>
+  <details class="trend-options" {% if error %}open{% endif %}>
+    <summary>Atur filter</summary>
+    <form class="filters" id="history-filter" action="{{ url_for(view) }}">
+      {{ fields(f) }}
+      <input type="hidden" name="size" value="{{ size }}">
+      <button class="dark">Terapkan filter</button>
+      <p class="error filter-error" id="filter-error" role="alert"></p>
+    </form>
+  </details>
+  <div id="trend">{% include "_trend.html" %}</div>
+</section>
+<section class="card event-card" id="kejadian" aria-labelledby="event-heading">
+  <div class="section-heading">
+    <h2 id="event-heading">Daftar kejadian</h2>
+    <button id="new-events" class="lime" hidden>Perbarui tabel</button>
+  </div>
+  <p id="table-error" class="error" role="status"></p>
+  <div id="event-table">{% include "_event_table.html" %}</div>
+</section>

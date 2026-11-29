@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Pengaturan{% endblock %}{% block content %}
+<header class="top"><h1>Pengaturan</h1><button class="dark" form="settings">Simpan</button></header>
+<div class="stack"><form id="settings" class="stack">
+  <section class="card"><h2>Umum</h2>
+    <label class="setting">Nama pekerja<input name="nama_pekerja" maxlength="80" value="{{ cfg.nama_pekerja }}"></label>
+    <label class="setting">Tampilkan titik mata dan mulut di video<input type="checkbox" name="tampil_titik" {% if cfg.tampil_titik %}checked{% endif %}></label>
+  </section>
+  <section class="card"><h2>Alarm</h2>
+    <label class="setting">Alarm aktif<input type="checkbox" name="alarm_enabled" {% if cfg.alarm_enabled %}checked{% endif %}></label>
+    <label class="setting">Jenis suara<select name="alarm_sound">{% for k,label in [('beep','Beep'),('sirine','Sirine'),('pulse','Putus-putus'),('custom','File sendiri')] %}<option value="{{ k }}" {% if cfg.alarm_sound==k %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    {% for k,label,low,high,step in [('alarm_freq','Nada (Hz)',400,2000,50),('alarm_volume','Volume (%)',0,100,5),('alarm_interval_ms','Jeda pengulangan (ms)',500,3000,100)] %}
+    <label class="setting">{{ label }}<span class="slider"><input name="{{ k }}" type="range" min="{{ low }}" max="{{ high }}" step="{{ step }}" value="{{ cfg[k] }}"><output>{{ cfg[k] }}</output></span></label>{% endfor %}
+    <p id="saved" class="feedback" role="status"></p>
+  </section>
+</form><section class="card"><h2>Suara alarm sendiri</h2>
+<div class="actions"><input id="file" aria-label="File suara alarm" type="file" accept=".mp3,.wav,.ogg"><button id="upload">Unggah</button><button class="lime" id="test">Tes alarm</button></div>
+<p class="feedback" role="status" id="upload-msg" data-file="{{ cfg.alarm_file }}">{{ 'File aktif · ' ~ cfg.alarm_file if cfg.alarm_file }}</p></section></div>
+{% endblock %}{% block scripts %}<script src="/static/js/settings.js"></script>{% endblock %}

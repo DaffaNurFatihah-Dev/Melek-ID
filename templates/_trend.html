@@ -1,0 +1,58 @@
+{% if error %}
+<p class="error" role="alert">{{ error }}</p>
+{% elif r %}
+<p class="trend-period">
+  {{ r.label if f.period == 'custom' else periods[f.period] }}{% if f.tipe %} · {{ kinds[f.tipe] }}{% endif %}
+  · Per {{ intervals[r.interval]|lower }}{{ ' · WIB' if f.period != 'custom' }}
+</p>
+{% if r.bins and (r.monitored or r.total) %}
+{% set peak_bin = r.bins|max(attribute='total') %}
+{% set peak = [1,peak_bin.total]|max %}
+{% set stride = ((r.bins|length / 5)|round(0,'ceil'))|int %}
+<figure aria-label="Jumlah kejadian dan cakupan kamera per interval">
+  <div class="legend">
+    <span><i class="swatch eye"></i>Indikasi kantuk</span>
+    <span><i class="swatch mouth"></i>Menguap</span>
+    <span><i class="swatch coverage"></i>Kamera aktif</span>
+    <span><i class="swatch absent"></i>Tanpa rekaman sesi</span>
+  </div>
+  <div class="chart-with-scale">
+    <div class="y-scale" aria-hidden="true"><span>{{ peak }}</span><span>0</span></div>
+    <div class="chart-scroll" tabindex="0" aria-label="Grafik jumlah kejadian">
+      <div style="min-width:{{ r.bins|length*10 }}px">
+        <div class="plot" aria-hidden="true">
+          {% for b in r.bins %}
+          <div class="slot" data-index="{{ loop.index0 }}" title="{{ b.label }} WIB · {{ b.total }} kejadian">
+            <b class="{{ 'coverage' if b.monitored else 'absent' }}"></b>
+            <i class="eye" style="height:{{ b.NGANTUK/peak*93 }}%"></i>
+            <i class="mouth" style="height:{{ b.MENGUAP/peak*93 }}%"></i>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="axis" aria-hidden="true">
+          {% for b in r.bins %}<span>{% if loop.index0 % stride == 0 %}{{ b.label[:5] if r.interval=='day' else b.label[-5:] }}{% endif %}</span>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <p class="chart-insight">{{ r.insight }}</p>
+    <details class="bin-details">
+      <summary>Detail interval</summary>
+      <div class="bin-reader">
+        <select data-bins aria-label="Interval yang diperiksa">
+          {% for b in r.bins %}
+          <option value="{{ b.start }}" {% if b==peak_bin %}selected{% endif %}
+            data-description="{{ b.NGANTUK }} indikasi kantuk · {{ b.MENGUAP }} menguap · {{ 'kamera aktif ' ~ duration(b.seconds) if b.monitored else 'durasi kamera tidak tercatat' }}">{{ b.label }} WIB</option>
+          {% endfor %}
+        </select>
+        <span data-reading></span>
+      </div>
+    </details>
+  </figcaption>
+</figure>
+{% else %}
+<p class="empty-chart">{{ 'Tidak ada sesi aktif.' if f.period=='active' else 'Belum ada pemantauan pada periode ini.' }}</p>
+{% endif %}
+{% if r.legacy %}<p class="hint">{{ r.legacy }} kejadian lama tidak memiliki catatan durasi kamera.</p>{% endif %}
+{% endif %}

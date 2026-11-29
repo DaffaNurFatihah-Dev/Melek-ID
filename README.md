@@ -1,0 +1,84 @@
+# Melek id
+
+Aplikasi Flask lokal untuk memantau indikasi kantuk dan menguap pada satu wajah. Webcam default mengirim frame ke MediaPipe Face Landmarker. Dashboard menampilkan video dan alarm, sedangkan SQLite menyimpan sesi serta kejadian. Laporan lokal dan PDF tersedia tanpa layanan AI.
+
+## Menjalankan di Windows 64-bit
+
+Dari folder proyek, jika `.venv` dan `data/models/face_landmarker.task` sudah tersedia, jalankan di PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
+
+Buka http://127.0.0.1:5000 dan klik **Mulai pantau**. Jalankan satu proses server untuk satu webcam dan satu database. Tombol **Berhenti pantau** mengakhiri sesi. Pindah halaman tetap memungkinkan pemantauan berjalan. Alarm memerlukan halaman yang terbuka dan izin audio browser.
+
+### Pemasangan dari awal
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
+New-Item -ItemType Directory -Force data\models | Out-Null
+$modelUrl = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'
+Invoke-WebRequest -UseBasicParsing -Uri $modelUrl -OutFile data\models\face_landmarker.task
+Get-FileHash data\models\face_landmarker.task -Algorithm SHA256
+.\.venv\Scripts\python.exe app.py
+```
+
+SHA-256 model versi 1 adalah `64184E229B263107BC2B804C6625DB1341FF2BB731874B0BCC2FE6544E0BC9FF`. Hanya pemasangan awal dan permintaan Gemini yang memerlukan internet. Font Plus Jakarta Sans disertakan dengan lisensi di `static/fonts/OFL.txt`.
+
+Jalur deteksi memakai MediaPipe Tasks dalam mode VIDEO dengan satu wajah. Versi yang diperiksa pada Windows x64 dan Python 3.13.7 ialah MediaPipe 0.10.32, OpenCV contrib 4.12.0.88, NumPy 2.2.6 dan ReportLab 4.4.10. Paket OpenCV contrib menyediakan modul `cv2`. [Face Landmarker untuk Python](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/python) · [MediaPipe](https://pypi.org/project/mediapipe/0.10.32/) · [OpenCV](https://pypi.org/project/opencv-contrib-python/4.12.0.88/) · [NumPy](https://pypi.org/project/numpy/2.2.6/) · [ReportLab](https://pypi.org/project/reportlab/4.4.10/)
+
+## Ambang dan alarm
+
+Ubah konstanta berikut di `core/config.py`, lalu mulai ulang server.
+
+| Parameter | Nilai awal | Arti |
+|---|---:|---|
+| `EAR_LIMIT` | 0,20 | Rasio bukaan mata harus di bawah nilai ini |
+| `EYE_SECONDS` | 1,5 detik | Lama mata tertutup sebelum satu indikasi kantuk tercatat dan alarm aktif |
+| `MAR_LIMIT` | 0,60 | Rasio bukaan mulut harus di atas nilai ini |
+| `MOUTH_SECONDS` | 1,0 detik | Lama mulut terbuka sebelum satu kejadian menguap tercatat |
+
+Status mata menutup dan mulut membuka muncul sejak awal pengamatan. Saat durasi minimum tercapai, aplikasi mencatat waktu awal episode, memperbarui durasi, dan menyimpan EAR terendah atau MAR tertinggi. Wajah yang hilang mereset kedua timer. Nilai terakhir yang masih memenuhi kondisi menentukan durasi akhir episode.
+
+**Pengaturan** menyimpan nama, tampilan titik wajah, jenis suara, frekuensi, jeda dan volume alarm di `data/settings.json`. File lama dibaca menggunakan daftar preferensi yang didukung. Suara MP3, WAV, atau OGG yang diunggah tersimpan di `static/uploads`. Tombol **Tes alarm** mencoba pilihan suara sebelum disimpan.
+
+## Waktu, cakupan, dan riwayat
+
+- Sesi dimulai pada frame pertama yang berhasil diproses. Durasi kamera mencakup frame saat wajah tidak terlihat. Sesi selesai pada frame terakhir saat dihentikan atau kamera gagal. Jeda frame melebihi `FRAME_TIMEOUT` memisahkan sesi.
+- SQLite mencatat kemajuan kira-kira setiap detik dan pada perubahan episode. Setelah proses terputus mendadak, sesi ditutup pada pengamatan terakhir yang telah tersimpan. Bagian akhir yang belum sempat ditulis bisa hilang.
+- Waktu baru, grafik, tabel, dan PDF menggunakan WIB (UTC+7). Rentang memakai batas mulai inklusif dan selesai eksklusif. Periode 7/30 hari mencakup hari kalender ini. Kejadian masuk ke interval berdasarkan waktu mulainya. Durasi kamera dihitung dari irisan setiap sesi dengan interval.
+- Di Dashboard dan Riwayat, grafik mengambil data terbaru setiap dua detik selama halaman terlihat. **Atur filter** mengubah periode, interval, dan jenis kejadian. Garis di bawah batang menandai cakupan kamera. Buka **Detail interval** atau klik batang untuk membaca angkanya.
+- Tabel di bawah grafik menggunakan pagination server dengan 10, 25, 50, atau 100 baris per halaman. Saat kejadian baru masuk, tombol di atas tabel membuka data terbaru. Baris yang sedang dibaca tetap pada posisinya sampai pengguna memperbarui tabel atau berpindah halaman.
+- Migrasi `data/melek.db` menambah tabel sesi dan kolom tanpa mengubah kejadian lama. Timestamp lokal versi lama diperlakukan sebagai WIB karena tidak menyimpan zona waktu. Jika komputer dahulu memakai zona lain, waktu aslinya tidak dapat dipastikan. Kolom yang belum pernah direkam ditampilkan sebagai **—**.
+- Video dan foto wajah hanya diproses di memori. **Hapus semua kejadian** di Riwayat menghapus kejadian setelah konfirmasi dan tetap menyimpan durasi sesi.
+
+## Laporan dan Analisis AI
+
+Di **Riwayat**, terapkan filter lalu buka **Ekspor laporan**. Panel menyalin filter yang diterapkan dan dapat diubah secara terpisah. Pilih isi laporan dan kolom tabel, periksa jumlah hasil di pratinjau, lalu unduh PDF A4. Seluruh hasil yang cocok disertakan jika tabel dipilih, termasuk saat layar sedang membuka halaman berikutnya. Jika grafik melebihi 480 interval, perbesar interval atau persempit rentang waktu.
+
+Untuk mengaktifkan Gemini, buat `.env` bila belum ada:
+
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+Isi `GEMINI_API_KEY` dan, bila perlu, `GEMINI_MODEL`, lalu mulai ulang server. Analisis dan chat mengirim agregat periode yang diterapkan beserta pertanyaan pengguna. Kunci dibaca di backend. Ringkasan berbasis data tetap ditampilkan saat Gemini belum tersedia.
+
+## Verifikasi
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Uji browser opsional memerlukan Google Chrome yang sudah terpasang:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install playwright
+.\.venv\Scripts\python.exe -m tests.browser_check
+```
+
+Tes memakai direktori dan SQLite sementara, stream kamera sintetis, serta respons Gemini simulasi. Uji Chrome memeriksa Dashboard, Riwayat, ekspor, dan alarm pada koneksi putus. Untuk memeriksa perangkat fisik, mulai sesi di laptop, coba kedipan singkat dan penutupan mata lebih dari 1,5 detik, lalu buka mata. Coba menguap dan keluar dari bingkai. Periksa waktu, durasi dan nilai di Riwayat, serta dengarkan alarm lewat speaker laptop.

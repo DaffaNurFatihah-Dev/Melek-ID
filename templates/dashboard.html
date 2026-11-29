@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<header class="top">
+  <h1>Halo, {{ nama }}</h1>
+  <button class="lime" id="toggle">Mulai pantau</button>
+</header>
+<div class="stack">
+  <div class="video-grid">
+    <section class="card video-card">
+      <div class="frame"><span id="placeholder">Kamera belum aktif</span><img id="video" hidden alt="Tampilan langsung webcam"></div>
+      <p class="error" id="camera-error" role="alert"></p>
+    </section>
+    <section class="card live">
+      <h2>Status pemantauan</h2>
+      <p id="status" class="status" aria-live="polite">Memuat status…</p>
+      <p id="reason" class="sub"></p>
+      <dl>
+        <div><dt>Durasi sesi</dt><dd id="elapsed">—</dd></div>
+        <div><dt>Mata · EAR</dt><dd id="ear">—</dd></div>
+        <div><dt>Mulut · MAR</dt><dd id="mar">—</dd></div>
+      </dl>
+      <button id="enable-audio" hidden>Aktifkan suara alarm</button>
+    </section>
+  </div>
+  <div class="count-grid" id="counts" aria-label="Ringkasan sesi aktif dan hari ini"></div>
+  {% include "_monitoring.html" %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/trend.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

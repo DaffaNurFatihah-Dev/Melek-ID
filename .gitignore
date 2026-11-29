@@ -1,0 +1,9 @@
+.env
+data/
+static/uploads/*
+!static/uploads/.gitkeep
+__pycache__/
+venv/
+.venv/
+demo-output/
+/Panduan Project Mata Kuliah Pemrograman Dasar.pdf

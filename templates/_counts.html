@@ -1,0 +1,12 @@
+{% for title,item in [('Sesi aktif',active),('Hari ini · WIB',today)] %}
+<section class="card count-card">
+  <h2>{{ title }}</h2>
+  {% if item.total or item.monitored %}
+  <dl class="metrics">
+    {% for k,label in kinds.items() %}<div><dt>{{ label }}</dt><dd>{{ item.totals[k] }}</dd></div>{% endfor %}
+    <div><dt>Kamera aktif</dt><dd>{{ duration(item.seconds) if item.monitored else '—' }}</dd></div>
+  </dl>
+  {% if item.legacy %}<p class="hint">Durasi kamera belum tercatat untuk kejadian lama.</p>{% endif %}
+  {% else %}<p class="sub">{{ 'Tidak ada sesi aktif.' if loop.first else 'Belum ada pemantauan hari ini.' }}</p>{% endif %}
+</section>
+{% endfor %}
